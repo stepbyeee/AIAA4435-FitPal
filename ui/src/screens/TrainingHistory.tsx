@@ -37,7 +37,7 @@ export function TrainingHistory({ history, preview }: { history: SessionRecord[]
           <strong>+{sessionExp(entry)} EXP</strong></header>
         <p>{entry.sets.length} 组 · 共确认 {sessionReps(entry)} 下</p>
         <dl>{entry.sets.map((set, index) => <div key={index}><dt>第 {index + 1} 组</dt><dd>{set.verified} 下</dd></div>)}</dl>
-        {entry.sets.map((set, index) => (set.plan || set.motion) && <p key={index} className="history-metrics">第 {index + 1} 组 · {set.plan ? `${focusNames[set.plan.focus]} · 目标 ${set.plan.reps} 次${set.plan.loadKg === null ? '' : ` · 自填 ${set.plan.loadKg} kg`}` : '未记录目标'}
+        {entry.sets.map((set, index) => (set.plan || set.motion) && <p key={index} className="history-metrics">第 {index + 1} 组 · {set.plan ? `${focusNames[set.plan.focus]} · 目标 ${set.plan.reps} 次${set.plan.focus === 'tempo' ? ` · 还原目标 ${set.plan.returnSeconds} 秒` : ''}${set.plan.loadKg === null ? ' · 负重未记录' : ` · 自填 ${set.plan.loadKg} kg`}` : '未记录目标'}
           {set.motion && <> · 整次 {seconds(set.motion.medianDurationMs)} · 还原 {seconds(set.motion.medianReturnMs)} · 个人幅度 {set.motion.medianRange === null ? '—' : `${Math.round(set.motion.medianRange * 100)}%`} · {set.motion.measuredReps} 下有完整记录</>}</p>)}
         {entry.lastSet && <p className="history-last">最后一组 · {entry.lastSet.issue?.id === 'short_range'
           ? `${entry.lastSet.issue.count} 下幅度偏短`

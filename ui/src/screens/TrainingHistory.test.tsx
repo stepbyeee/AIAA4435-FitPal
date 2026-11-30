@@ -10,6 +10,7 @@ it('shows a saved tempo target and measured history without claiming improvement
   }]} />)
   expect(html).toContain('2.10 s')
   expect(html).toContain('还原节奏')
+  expect(html).toContain('还原目标 2 秒')
   expect(html).toContain('不直接代表进步')
 })
 

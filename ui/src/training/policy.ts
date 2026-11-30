@@ -1,7 +1,7 @@
 import { IN_RANGE, type SetResult, type SetSummary } from '../contract'
 import { wholeCycleStats, type SetMotion } from '../analytics/motion'
 import { settle } from '../feedback/settle'
-import type { TrainingPlan } from './plan'
+import { DEFAULT_PLAN, type TrainingPlan } from './plan'
 
 export function tempoHits(motion: SetMotion, plan: TrainingPlan) {
   return motion.reps.filter(r => r.verified && r.range !== null && r.range >= IN_RANGE && r.returnMs !== null
@@ -19,12 +19,29 @@ export const questionNames: Record<TrainingQuestion, string> = {
   improve: '这组哪里可以改进？', tempo: '每一下的节奏稳定吗？', next: '下一组先做什么？', check: '怎么确认有进步？',
 }
 const repNames = (indexes: number[]) => `第 ${indexes.slice(0, 6).map(i => i + 1).join('、')} 下${indexes.length > 6 ? '等动作' : ''}`
-export function answerTrainingQuestion(question: TrainingQuestion, summary: SetSummary, motion: SetMotion, plan: TrainingPlan, _result: SetResult) {
-  const stats = wholeCycleStats(motion.reps)
+function evidenceIssues(summary: SetSummary) {
   const unseen = summary.reps.flatMap((r, i) => r.status === 'cannot_verify' ? [i] : [])
+  const countOnly = summary.reps.flatMap((r, i) => r.status === 'verified' && r.qMax === null ? [i] : [])
   const short = summary.reps.flatMap((r, i) => r.status === 'verified' && r.qMax !== null && r.qMax < IN_RANGE ? [i] : [])
   const swing = summary.reps.flatMap((r, i) => r.trunkForm?.status === 'swing' ? [i] : [])
+  return { unseen, countOnly, short, swing }
+}
+export function trainingEvidence(question: TrainingQuestion, summary: SetSummary, motion: SetMotion, plan: TrainingPlan = DEFAULT_PLAN): number[] {
+  if (!summary.reps.length) return []
+  if (question !== 'tempo') {
+    const { unseen, countOnly, short, swing } = evidenceIssues(summary)
+    for (const indexes of [unseen, countOnly, short, swing]) if (indexes.length) return indexes.slice(0, 6)
+    if (question === 'check' || (question === 'next' && plan.focus === 'coordination')) return []
+  }
+  const stats = wholeCycleStats(motion.reps)
+  if (!stats.shortest || !stats.longest || (question !== 'tempo' && (stats.count < 3 || stats.shortest.durationMs === stats.longest.durationMs))) return []
+  return [...new Set([stats.shortest.repIndex, stats.longest.repIndex])].filter(i => Number.isInteger(i) && i >= 0 && i < summary.reps.length)
+}
+export function answerTrainingQuestion(question: TrainingQuestion, summary: SetSummary, motion: SetMotion, plan: TrainingPlan, _result: SetResult) {
+  const stats = wholeCycleStats(motion.reps)
+  const { unseen, countOnly, short, swing } = evidenceIssues(summary)
   const viewTip = summary.exerciseId === 'squat' ? '让髋、膝、脚踝全程入镜' : '让肩、肘、腕全程入镜'
+  const countOnlyAdvice = `${repNames(countOnly)}已计数，但幅度未评估。下一次开始前${viewTip}并重新校准；这组不能据此判断幅度好坏。`
   if (!summary.reps.length) return '还没有记录到完整动作。先完成校准，再做一组连续动作，结束后才能指出具体改进位置。'
   if (question === 'tempo') {
     if (!stats.count) return '完整计时不足，暂时无法判断每一下的节奏。先保持关节在镜头内，不能把缺失的时间当成零秒。'
@@ -35,11 +52,13 @@ export function answerTrainingQuestion(question: TrainingQuestion, summary: SetS
   if (question === 'check') {
     const condition = '下一组保持同一机位、相同负重和同一个人幅度目标，完成后再比较。'
     if (unseen.length) return condition + '先检查未看清的动作是否减少；看清之前不判断动作质量变好了。'
+    if (countOnly.length) return countOnlyAdvice
     if (short.length) return condition + `本组 ${repNames(short)}幅度不足，下一组检查达到个人幅度目标的比例是否提高，不能只看总次数。`
     if (swing.length) return condition + '继续使用固定侧面机位，检查起拉后摆是否减少；看不清肩和髋时无法复查。'
     return condition + '先看幅度是否保持，再比较整次用时曲线是否更接近你想保持的节奏。每组至少有 3 下完整计时才讨论一致性，不能把更快或更慢直接当作进步。左右比较还需要两侧全程清晰。'
   }
   if (unseen.length) return `${repNames(unseen)}没有看清，先改善取景：${viewTip}。回看这些动作的断线位置，调整遮挡后再做下一组；现在不能据此判断动作做得不好。`
+  if (countOnly.length) return countOnlyAdvice
   if (short.length) return `${repNames(short)}没有达到个人幅度目标。先点开这些动作，比较它们与校准时的活动范围；下一组尽量保持已校准的幅度，不要为了追次数或速度缩短动作。`
   if (swing.length) return `${repNames(swing)}在起拉时观察到上身后摆。先点开对应动作的后摆说明，下一组保持起始坐姿和同一侧面机位，再检查后摆是否减少。这里只描述画面中的变化。`
   if (question === 'next' && plan.focus === 'coordination') return motion.summary.pairedReps

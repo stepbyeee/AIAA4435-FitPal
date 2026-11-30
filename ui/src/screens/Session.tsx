@@ -100,6 +100,7 @@ export function Session({ exercise, history, gear, useCamera, videoFile, onSaved
   const [completed, setCompleted] = useState<SettledSet[]>([])
   const settled = completed.at(-1) ?? null
   const [chosenSet, chooseSet] = useState<number | null>(null)
+  const [chosenRep, chooseRep] = useState<{ set: number; rep: number } | null>(null)
   // EXP before this session, so the result does not depend on when the save lands.
   const startExp = useRef(totalExp(history))
   const live = state.stage === 'calibrating' || state.stage === 'set'
@@ -334,13 +335,19 @@ export function Session({ exercise, history, gear, useCamera, videoFile, onSaved
             </select>}
           </header>
           {reviewing.summary.reps.length > 0
-            ? <RepReview key={reviewIndex} summary={reviewing.summary} review={reviewing.review} mirrored={!videoFile} videoFile={videoFile} metrics={reviewing.motion.reps} />
+            ? <RepReview key={reviewIndex} summary={reviewing.summary} review={reviewing.review} mirrored={!videoFile} videoFile={videoFile} metrics={reviewing.motion.reps}
+                selectedRep={chosenRep?.set === reviewIndex ? chosenRep.rep : null} onSelectRep={rep => chooseRep({ set: reviewIndex, rep })} />
             : <p>这一组没有可回顾的完整动作。</p>}
           {reviewIndex > 0 && state.results[reviewIndex - 1]?.cue?.issueId === 'trunk_swing' &&
             <TrunkRecheck previous={completed[reviewIndex - 1].summary} current={reviewing.summary} />}
           <SetEvidence summary={reviewing.summary} trigger={reviewing.trigger} />
           <MotionReview limb={limb} motion={reviewing.motion} plan={reviewing.plan} previous={completed[reviewIndex - 1]} />
-          <TrainingCoach key={`coach-${reviewIndex}`} summary={reviewing.summary} motion={reviewing.motion} plan={reviewing.plan} result={state.results[reviewIndex]} />
+          <TrainingCoach key={`coach-${reviewIndex}`} summary={reviewing.summary} motion={reviewing.motion} plan={reviewing.plan} result={state.results[reviewIndex]} onReviewRep={rep => {
+            chooseRep({ set: reviewIndex, rep })
+            const review = document.querySelector<HTMLElement>('.rep-review')
+            review?.focus({ preventScroll: true })
+            review?.scrollIntoView({ block: 'start' })
+          }} />
           <button className="report-export" onClick={() => downloadReport(trainingReport(exercise.id, Boolean(videoFile), completed, state.results), `fitpal-${exercise.id}-report.json`)}>导出本次训练报告</button>
         </section>}
         {(preview || (!live && !reviewing)) && <Figure q={null} gear={gear} label="你的角色" />}

@@ -14,15 +14,17 @@ try{
  await page.goto(process.env.FITPAL_URL??'http://127.0.0.1:4173');
  await page.locator('.training-settings summary').click();
  await page.getByLabel('计划组数').fill('3');await page.getByLabel('每组目标次数').fill('10');
+ await page.getByLabel('负重').fill('35');
  await page.getByRole('button',{name:'开始',exact:true}).click();
- const targets=[10,8,6],focuses=['range','coordination','tempo'];const appearance=[];
+ const targets=[10,8,6],focuses=['range','coordination','tempo'],loads=[35,30,null];const appearance=[];
  for(let set=1;set<=3;set++){
   await page.locator('.live-panel-heading h2').filter({hasText:'第 '+set+' 组'}).waitFor({timeout:120000});
   assert((await page.locator('.plan-current').innerText()).includes(`第 ${set} / 3 组 · 目标 ${targets[set-1]} 次`));
-  await page.waitForFunction(()=>Number(document.querySelector('.count-now')?.textContent)>=1,null,{timeout:60000});
+  await page.waitForFunction(n=>Number(document.querySelector('.count-now')?.textContent)>=n,set===1?2:1,{timeout:60000});
   await page.getByRole('button',{name:'结束这一组',exact:true}).click();
   await page.getByRole('region',{name:'本组训练趋势'}).waitFor();
   await page.waitForFunction(n=>JSON.parse(localStorage.getItem('fitpal.history.v3')??'[]')[0]?.sets.length===n,set);
+  if(set>1){assert((await page.locator('.motion-comparison').innerText()).includes(set===2?'两组自填负重不同':'负重未记录'));}
   if(set<3){
    assert.equal(await page.locator('.reward dt').nth(1).innerText(),'至少 8 下达到目标幅度，且占八成');
    assert.equal(await page.locator('.reward dt').nth(2).innerText(),'改掉上一组的问题');
@@ -31,6 +33,7 @@ try{
    assert((await settings.innerText()).includes('高位下拉'));assert(!(await settings.innerText()).includes('3 组 ×'));
    assert.equal(await settings.locator('details').count(),0);assert.equal(await settings.getByLabel('计划组数').count(),0);
    const target=page.getByLabel('下一组目标次数');await target.focus();await target.press('ControlOrMeta+A');await target.press('Backspace');assert.equal(await target.inputValue(),'');await target.pressSequentially(String(targets[set]));await target.press('Tab');await settings.getByLabel('观察重点').selectOption(focuses[set]);
+   const load=settings.getByLabel('下一组负重');await load.fill(loads[set]===null?'':String(loads[set]));await load.press('Tab');assert.equal(await load.inputValue(),loads[set]===null?'':String(loads[set]));
    if(set===2){const seconds=settings.getByLabel('下一组还原目标');await seconds.focus();await seconds.press('ControlOrMeta+A');await seconds.press('Backspace');await seconds.pressSequentially('0.5');await seconds.press('Tab');assert.equal(await seconds.inputValue(),'0.5');}
    const css=await page.evaluate(()=>({rewardFont:getComputedStyle(document.querySelector('.reward > div')).fontSize,nextFont:getComputedStyle(document.querySelector('.next-set-settings > div')).fontSize,rewardRule:getComputedStyle(document.querySelector('.reward > div + div')).borderTop,nextRule:getComputedStyle(document.querySelector('.next-set-settings > div + div')).borderTop,nextBackground:getComputedStyle(document.querySelector('.next-set-settings')).backgroundColor}));
    assert.equal(css.rewardFont,css.nextFont);assert.equal(css.rewardRule,css.nextRule);assert.equal(css.nextBackground,'rgba(0, 0, 0, 0)');appearance.push(css);
@@ -40,8 +43,17 @@ try{
   }
  }
  assert.equal(await page.getByRole('region',{name:'下一组设置'}).count(),0);
+ await page.getByLabel('选择训练组').selectOption('0');
+ await page.getByRole('group',{name:'选择要回顾的动作'}).getByRole('button').nth(1).click();
+ assert((await page.locator('.review-detail strong').innerText()).startsWith('第 2 下 ·'));
+ await page.getByLabel('选择训练组').selectOption('2');
+ assert((await page.locator('.review-detail strong').innerText()).startsWith('第 1 下 ·'));
  const history=await page.evaluate(()=>JSON.parse(localStorage.getItem('fitpal.history.v3')));
  assert.deepEqual(history[0].sets.map(s=>s.plan.reps),targets);assert.deepEqual(history[0].sets.map(s=>s.plan.focus),focuses);assert.equal(history[0].sets[2].plan.returnSeconds,.5);
- assert.deepEqual(errors,[]);await writeFile(output+'/results.json',JSON.stringify({scenario:'three camera-stream sets with separate targets',targets,focuses,history,appearance,errors},null,2));
- console.log('PASS: next set2/3, editable targets10/8/6, saved plans, original row styling and mobile width');
+ assert.deepEqual(history[0].sets.map(s=>s.plan.loadKg),loads);
+ await page.goto(new URL('/#/history',process.env.FITPAL_URL??'http://127.0.0.1:4173').href);
+ const savedText=await page.locator('.history-list').first().innerText();assert(savedText.includes('自填 35 kg'));assert(savedText.includes('自填 30 kg'));assert(savedText.includes('还原目标 0.5 秒'));
+ await page.screenshot({path:output+'/history-plans.png',fullPage:true});
+ assert.deepEqual(errors,[]);await writeFile(output+'/results.json',JSON.stringify({scenario:'three camera-stream sets with separate targets and loads',targets,focuses,loads,history,appearance,errors},null,2));
+ console.log('PASS: editable next-set targets and loads, preserved past settings, saved history, original styling');
 }catch(e){await page.screenshot({path:output+'/failure.png',fullPage:true}).catch(()=>{});throw e;}finally{await browser.close();}

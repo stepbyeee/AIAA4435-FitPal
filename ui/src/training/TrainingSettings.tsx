@@ -26,6 +26,7 @@ export function TrainingSettings({ plan, onChange, nextSet, exerciseName }: { pl
     <div><span>下一组</span><strong>{`第 ${nextSet} 组`}</strong></div>
     <div><span>练什么</span><strong>{exerciseName}</strong></div>
     <div><label htmlFor="next-reps">目标次数</label><span><PlanNumber id="next-reps" label="下一组目标次数" min={1} max={30} value={plan.reps} onChange={n => change({ reps: n ?? plan.reps })} /> 次</span></div>
+    <div><label htmlFor="next-load">负重 · 自填</label><span><PlanNumber id="next-load" label="下一组负重" min={0} max={500} step={0.5} optional value={plan.loadKg} onChange={n => change({ loadKg: n })} /> kg</span></div>
     <div><label htmlFor="next-focus">观察重点</label><select id="next-focus" value={plan.focus} onChange={e => change({ focus: e.target.value as TrainingPlan['focus'] })}>
       {Object.entries(focusNames).map(([value, name]) => <option key={value} value={value}>{name}</option>)}
     </select></div>

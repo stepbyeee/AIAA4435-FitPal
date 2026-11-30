@@ -79,6 +79,13 @@ it('summarizes only measured reps and refuses noncomparable views', () => {
   expect(compareMotion(first, first).comparable).toBe(true)
 })
 
+it('does not compare timing when range changed substantially in either direction', () => {
+  const metric = analyzeRep(rep, evidence(), pair())
+  const first = summarizeMotion([metric, metric, metric], 1, { x: .5, y: .4, scale: .3 })
+  expect(compareMotion({ ...first, medianRange: .6 }, { ...first, medianRange: 1 }).comparable).toBe(false)
+  expect(compareMotion({ ...first, medianRange: 1 }, { ...first, medianRange: .6 }).comparable).toBe(false)
+})
+
 it('keeps the recorder bounded and ignores duplicate timestamps', () => {
   const recorder = createMotionRecorder('arm')
   for (let timestampMs = 0; timestampMs <= 1000000; timestampMs += 100) recorder.observe({ timestampMs, width: 640, height: 480, landmarks: null })

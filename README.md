@@ -10,6 +10,8 @@ The [interactive training experience](docs/interactive-training.md) adds persona
 
 [Mobile analysis access](docs/mobile-analysis.md) shows the direct chart entry, readable video attribution and why calibration or view limits can leave values unavailable. The counting progression 18/36 → 20/36 → 22/36 → 25/36 describes successive recorded checks during this development stage, not a measured comparison with the pre-handoff project.
 
+[Training follow-through](docs/training-follow-through.md) lets a user open the specific repetition discussed by the coach, record the next set's load without rewriting earlier sets, and see why two sets cannot be compared. It extends interaction and evidence interpretation without changing recognition or rewards.
+
 | | |
 |---|---|
 | **Team** | Jiaqi Li · Ray · Yueran Qiu | 

@@ -7,6 +7,8 @@
   min-width: 0;
 }
 .rep-review[data-side='right'] { --review-line: var(--arm-right); }
+.rep-review { scroll-margin-top: 16px; }
+.rep-review:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 .review-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 5px 10px; }
 .review-heading h3, .review-heading strong { font-size: 15px; line-height: 1.4; }
 .review-heading span, .review-plots figure > span { color: #a9b6bb; font-size: 12px; }

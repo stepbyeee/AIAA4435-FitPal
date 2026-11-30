@@ -1,0 +1,42 @@
+{
+  "scope": "Training advice evidence navigation, per-set conditions and comparison explanations",
+  "execution": "Allocated HPC compute nodes; no local builds, video inference or browser tests",
+  "baseCommit": "1038f798ff88fcfa2204c655bf188e67a0a4b0c9",
+  "jobs": {
+    "testsAndBuild": 942338,
+    "threeSetSimulatedCamera": 942340,
+    "existingVideoReplay": 942341,
+    "savedHistory": 945015,
+    "illustratedGuide": 945064
+  },
+  "jobResults": "All COMPLETED with exit code 0:0",
+  "testsPassed": 219,
+  "testFilesPassed": 33,
+  "productionBuild": "passed",
+  "guide": {
+    "sections": 21,
+    "imagesLoaded": 39,
+    "desktopOverflow": false,
+    "mobileOverflow": false
+  },
+  "sourceSha256": {
+    "ui/src/analytics/motion.test.ts": "38679237e069f22e2a282a0fe4d7cda822d408e4d3098fd11c3177f5d3252917",
+    "ui/src/analytics/motion.ts": "fdc1347b421d22df5cfa7437808bbf42bcdaa6e7f7b601c1680472f8b26facc9",
+    "ui/src/components/RepReview.tsx": "eff7f33710a24c0a36f8a0ee45a3fc660fd8eacadc0734e96f5293654027d1be",
+    "ui/src/components/RepReviewTiming.test.tsx": "ee653fdf54e38fbc24b2be7c0c1b1c8a56527982154ea6ce3aaff4157c65fb1b",
+    "ui/src/components/rep-review.css": "f62b6272245713ff08174a12ef49b006d91aee4f939355fac1529ec648390b4a",
+    "ui/src/screens/Session.tsx": "6dc3c53d9bd125b38f6de4f5bf3d3658bd8f4717720b250548e96fac44379094",
+    "ui/src/screens/TrainingHistory.test.tsx": "f7d4db6e90f9df4ca013c2c048d18559e460a49255bcca8fc3856699ddd2e0ea",
+    "ui/src/screens/TrainingHistory.tsx": "bacd3d52283abebe2413cf294a15f4edcaa6d1f11376c32b52aee15594656f0b",
+    "ui/src/training/MotionPanels.tsx": "c070c9fc6728001e64cd1c41ba1719f5430b558e65392082c93fdc55db2a2e71",
+    "ui/src/training/TrainingSettings.tsx": "bcc3287a8678ea1c1338778fb58bccbdd06186c25d661797af95478fe8f87802",
+    "ui/src/training/experience.test.tsx": "cccc32d1718925d60991c9b44f74b8252df8eaf0b2e1d5ad0a5a366e891ebb5b",
+    "ui/src/training/policy.test.ts": "0fedaabff557c0d0ca6d6444c4e5f6100fa3a6885554033c06b58786a572e655",
+    "ui/src/training/policy.ts": "6bb2d50ea306fa4250e282be1ea1c614b9bde7e2774559720d5ecef5543859fb"
+  },
+  "limitations": [
+    "Existing recordings only; no new independent recognition evaluation or participant study.",
+    "Recorded video used as a simulated camera is not evidence of live-camera throughput.",
+    "No recognition or EXP/wardrobe changes in this round; previous recognition outcomes remain unchanged."
+  ]
+}

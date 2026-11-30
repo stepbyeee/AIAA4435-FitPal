@@ -77,6 +77,22 @@ try {
    await page.getByRole('button',{name,exact:true}).click();
    assert((await page.locator('.coach-answer').innerText()).length>10);
   }
+  await page.getByRole('button',{name:'每一下的节奏稳定吗？',exact:true}).click();
+  const evidence=page.getByRole('group',{name:'建议对应动作'}).getByRole('button');
+  assert(await evidence.count()>0);
+  const targetLabel=await evidence.last().innerText(),targetRep=Number(/第 (\d+) 下/.exec(targetLabel)[1]);
+  await page.locator('.training-coach').screenshot({path:output+'coach-evidence-links.png'});
+  await page.setViewportSize({width:390,height:844});
+  await evidence.last().focus();await page.keyboard.press('Enter');
+  assert((await page.locator('.review-detail strong').innerText()).startsWith(`第 ${targetRep} 下 ·`));
+  assert.equal(await page.locator('.rep-review').evaluate(el=>el===document.activeElement),true);
+  assert((await page.locator('.source-review h4').innerText()).includes(`第 ${targetRep} 下`));
+  assert.equal(await choices.count(),counts);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.screenshot({path:output+'coach-selected-mobile.png'});
+  await page.setViewportSize({width:1440,height:1000});
+  await choices.first().click();
+  assert((await page.locator('.review-detail strong').innerText()).startsWith('第 1 下 ·'));
   const downloadPromise=page.waitForEvent('download');
   await page.getByRole('button',{name:'导出本次训练报告',exact:true}).click();
   const download=await downloadPromise;

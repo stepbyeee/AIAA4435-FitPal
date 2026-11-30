@@ -64,8 +64,8 @@ function Traces({ trace, calibration, duration, mirrored, squat }: {
 const statusText = (rep: RepResult) => rep.status === 'cannot_verify'
   ? '未看清' : rep.qMax === null ? '已计数 · 幅度未评估' : rep.qMax < IN_RANGE ? '未达标' : '已达标'
 
-export function RepReview({ summary, review, mirrored = false, videoFile, metrics }: {
-  summary: SetSummary; review: RepReviewData; mirrored?: boolean; videoFile?: string | null; metrics?: RepMetrics[]
+export function RepReview({ summary, review, mirrored = false, videoFile, metrics, selectedRep, onSelectRep }: {
+  summary: SetSummary; review: RepReviewData; mirrored?: boolean; videoFile?: string | null; metrics?: RepMetrics[]; selectedRep?: number | null; onSelectRep?: (index: number) => void
 }) {
   const squat = summary.exerciseId === 'squat'
   const joint = squat ? '膝' : '肘'
@@ -75,7 +75,8 @@ export function RepReview({ summary, review, mirrored = false, videoFile, metric
   const preferred = summary.issues.find(issue => issue.id === 'out_of_view')
     ?? summary.issues.find(issue => issue.id === 'trunk_swing')
     ?? summary.issues.find(issue => issue.id === 'short_range')
-  const selected = chosen !== null && summary.reps[chosen] ? chosen : preferred?.repIndexes[0] ?? 0
+  const selection = selectedRep !== undefined ? selectedRep : chosen
+  const selected = selection !== null && summary.reps[selection] ? selection : preferred?.repIndexes[0] ?? 0
   const rep = summary.reps[selected]
   const trace = review.traces.find(item => item.repIndex === selected)
   const verified = rep.status === 'verified'
@@ -86,7 +87,7 @@ export function RepReview({ summary, review, mirrored = false, videoFile, metric
   const returnMs = metrics ? metrics[selected]?.returnMs ?? null : trace?.bottom ? rep.durationMs - trace.bottom.ms : null
   const rounded = rep.qMax === null ? null : Math.round(rep.qMax * 100)
   const percentage = rep.qMax !== null && rep.qMax < IN_RANGE && rounded === IN_RANGE * 100 ? `<${rounded}` : String(rounded)
-  return <section className="rep-review" aria-label="逐次动作回顾" data-side={review.side} data-timed={timed}>
+  return <section className="rep-review" tabIndex={-1} aria-label="逐次动作回顾" data-side={review.side} data-timed={timed}>
     <div className="review-heading"><h3>逐次回顾</h3><span>{summary.calibration.basis === 'upper-arm' ? '上臂计数' : `个人幅度目标 ${IN_RANGE * 100}%`}</span></div>
     {timed && <p className="review-key">柱高表示整次用时 · 点一下看详情</p>}
     <div className="review-choices" role="group" aria-label="选择要回顾的动作">
@@ -96,7 +97,7 @@ export function RepReview({ summary, review, mirrored = false, videoFile, metric
         aria-pressed={index === selected} aria-controls={detailId}
         aria-label={`第 ${index + 1} 下，${statusText(result)}${timed ? duration === null ? '，整次计时不足' : `，整次 ${(duration / 1000).toFixed(2)} 秒` : ''}${result.trunkForm?.status === 'swing' ? '，起拉后摆' : ''}`}
         data-status={result.status === 'cannot_verify' ? 'gap' : result.qMax === null ? 'count-only' : result.qMax < IN_RANGE ? 'short' : 'met'}
-        onClick={() => choose(index)}>
+        onClick={() => onSelectRep ? onSelectRep(index) : choose(index)}>
         <span className="review-meter" aria-hidden="true">
           {timed ? duration === null ? '—' : <i style={{ height: `${duration / maxTime * 100}%` }} /> : result.status === 'verified' && result.qMax !== null ? <i style={{ height: `${result.qMax * 100}%` }} /> : '—'}
         </span>

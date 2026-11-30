@@ -6,6 +6,8 @@ The [contribution scope](contribution-scope.md) distinguishes existing recogniti
 
 The [mobile access follow-up](mobile-analysis.md) moves existing process charts ahead of framing controls and adds a direct scroll/focus entry on narrow or short displays. Source attribution uses readable labels while retaining the original credits. This follow-up does not change recognition or rewards, and clarifies that 22/36 is a previous repair result rather than a pre-handoff score.
 
+The [training follow-through](training-follow-through.md) connects evidence-specific advice to its existing repetition review, adds editable per-set load and displays saved return targets. Count-only advice states that range was not assessed. Set comparisons require recorded matching loads and reject substantial range changes in either direction; unknown load is not treated as equal load. Recognition and reward rules remain unchanged.
+
 ## Original capabilities and added product behavior
 
 The original left/right elbow-angle values and angle curves are still visible alongside the new process charts in **分析** and **画中分析**. Personal range normalizes existing calibrated movement observations; torso tilt plots the existing eligible side-view observation. Neither chart is a new body detector or independent proof of form quality. Completed-repetition timing instead organizes the detected movement start and confirmed return into a per-attempt record.

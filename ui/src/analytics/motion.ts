@@ -123,10 +123,13 @@ export function summarizeMotion(reps: RepMetrics[], coverage: number, view: View
 }
 
 export function compareMotion(previous: MotionSummary, current: MotionSummary) {
-  const comparable = previous.measuredReps >= 3 && current.measuredReps >= 3
-    && previous.coverage >= .9 && current.coverage >= .9 && sameView(previous.view, current.view)
-    && previous.medianRange !== null && current.medianRange !== null && previous.medianRange - current.medianRange <= .1
-  return { comparable, returnDifferenceMs: comparable && previous.medianReturnMs !== null && current.medianReturnMs !== null
+  const reason = previous.measuredReps < 3 || current.measuredReps < 3 ? '每组需要至少 3 下完整记录'
+    : previous.coverage < .9 || current.coverage < .9 ? '有一组的连续可见画面不足'
+    : !sameView(previous.view, current.view) ? '机位变化或缺少机位依据'
+    : previous.medianRange === null || current.medianRange === null ? '缺少个人幅度记录'
+    : Math.abs(previous.medianRange - current.medianRange) > .1 ? '两组动作幅度相差较大' : null
+  const comparable = reason === null
+  return { comparable, reason, returnDifferenceMs: comparable && previous.medianReturnMs !== null && current.medianReturnMs !== null
     ? current.medianReturnMs - previous.medianReturnMs : null }
 }
 

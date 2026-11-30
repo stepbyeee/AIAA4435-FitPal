@@ -4,6 +4,7 @@ import { TrainingSettings } from './TrainingSettings'
 import { MotionReview } from './MotionPanels'
 import { DEFAULT_PLAN } from './plan'
 import { summarizeMotion } from '../analytics/motion'
+import type { RepMetrics } from '../analytics/motion'
 
 it('exposes the complete plan without prescribing a load', () => {
   const html = renderToStaticMarkup(<TrainingSettings plan={DEFAULT_PLAN} onChange={() => {}} />)
@@ -24,6 +25,17 @@ it('shows the actual next set and its editable target rather than repeating the 
   expect(html).not.toContain('3 组 × 10 次')
   expect(html).not.toContain('<details')
   expect(html).not.toContain('计划组数')
+  expect(html).toContain('下一组负重')
+})
+
+it('requires known matching loads before comparing time, with zero accepted as a recorded load', () => {
+  const reps: RepMetrics[] = Array.from({length:3},(_,repIndex)=>({repIndex,sourceStartMs:repIndex*3000,durationMs:3000,verified:true,range:1,outboundMs:1000,returnMs:2000,bottomHoldMs:0,minAngle:60,maxAngle:160,excursionDeg:100,bilateralLagMs:null,bilateralReason:'',pairedCoverage:0}))
+  const motion = {reps,summary:summarizeMotion(reps,1,{x:.5,y:.4,scale:.3})}
+  const render = (before: number|null, after: number|null) => renderToStaticMarkup(<MotionReview motion={motion} plan={{...DEFAULT_PLAN,loadKg:after}} previous={{motion,plan:{...DEFAULT_PLAN,loadKg:before}}} />)
+  expect(render(null,null)).not.toContain('与上一组比较：整次用时')
+  expect(render(null,null)).toContain('负重未记录')
+  expect(render(35,30)).toContain('负重不同')
+  expect(render(0,0)).toContain('与上一组比较：整次用时')
 })
 
 it('advances the next-set label without changing its exercise or selected target', () => {

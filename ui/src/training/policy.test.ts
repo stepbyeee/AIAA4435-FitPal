@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { settleTraining, answerTrainingQuestion, tempoHits, questionNames } from './policy'
+import { settleTraining, answerTrainingQuestion, tempoHits, questionNames, trainingEvidence } from './policy'
 import { DEFAULT_PLAN } from './plan'
 import { summarizeMotion, type SetMotion, type RepMetrics } from '../analytics/motion'
 import type { SetSummary } from '../contract'
@@ -89,4 +89,33 @@ it('prioritizes missing evidence and never calls an unobserved set perfect', () 
   const answer=answerTrainingQuestion('improve',summary,motion,DEFAULT_PLAN,settleTraining(summary,null))
   expect(answer).toContain('第 1 下');expect(answer).toContain('看清')
   expect(answerTrainingQuestion('tempo',summary,motion,DEFAULT_PLAN,settleTraining(summary,null))).toContain('不足')
+})
+
+it('selects the same concrete problem reps named by the advice, without inventing trace data', () => {
+  const {summary,motion}=fixture()
+  summary.reps[2].qMax=.6
+  expect(trainingEvidence('improve',summary,motion)).toEqual([2])
+  summary.reps[0].status='cannot_verify'
+  expect(trainingEvidence('improve',summary,motion)).toEqual([0])
+  expect(trainingEvidence('improve',{...summary,reps:[]},motion)).toEqual([])
+})
+
+it('links distinct shortest and longest measured reps and excludes unmeasured timing', () => {
+  const {summary,motion}=fixture(2000,3)
+  motion.reps[1].durationMs=6000
+  expect(trainingEvidence('tempo',summary,motion)).toEqual([0,1])
+  motion.reps[1].verified=false
+  expect(trainingEvidence('tempo',summary,motion)).toEqual([0])
+})
+
+it('explains that counted-only movements do not establish measured range', () => {
+  const {summary,motion}=fixture(2000,3)
+  summary.reps.forEach(r=>r.qMax=null)
+  motion.reps.forEach(r=>{r.verified=false;r.range=null})
+  for(const question of ['improve','next','check'] as const){
+    const answer=answerTrainingQuestion(question,summary,motion,DEFAULT_PLAN,settleTraining(summary,null))
+    expect(answer).toContain('幅度未评估')
+    expect(answer).toContain('腕')
+  }
+  expect(trainingEvidence('improve',summary,motion)).toEqual([0,1,2])
 })
