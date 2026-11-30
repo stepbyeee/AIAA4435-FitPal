@@ -76,6 +76,9 @@
 .timing-hit { fill: transparent; }.timing-rep { cursor: pointer; outline: none; }.timing-rep[aria-pressed='true'] .timing-hit,.timing-rep:focus .timing-hit { fill: #ffffff09; }.timing-rep:focus .timing-hit { stroke: var(--accent); }
 .timing-latest { margin-top: 6px; padding: 3px 0; font: inherit; font-size: 11px; color: var(--accent); background: transparent; border: 0; cursor: pointer; }
 .mobile-live-trends { display: none; }
+.trends-jump { display: none; }
+#session-trends { scroll-margin-top: 16px; }
+#session-trends:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
 .camera-stats { width: clamp(170px, 28%, 240px); }
 .camera-stats .live-trends.motion-live { padding: 0; margin: 0; background: transparent; max-width: none; gap: 6px; }
 .camera-stats .live-trend-card { padding: 8px; background: rgb(17 17 17 / 90%); border-color: #ffffff2e; border-radius: 10px; }
@@ -84,6 +87,7 @@
 @media (max-width: 900px), (max-height: 760px) {
   .camera-stats .live-trends.motion-live { display: none; }
   .mobile-live-trends { display: block; }
+  .trends-jump { display: block; margin: 0 0 14px; }
   .camera-stats { width: 124px; }
   .live-trends.motion-live { margin: 0; }
 }

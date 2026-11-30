@@ -349,7 +349,7 @@ export function Session({ exercise, history, gear, useCamera, videoFile, onSaved
           <span className="lost" role="status">
             {live && !paused && !preview && cameraHint}
           </span>
-          {videoFile === '/showcase/go4it-rear.mp4' && <a className="clip-credit" href="/showcase/CREDITS.txt" target="_blank" rel="noreferrer">헬스티비 · CC BY 3.0</a>}
+          {videoFile === '/showcase/go4it-rear.mp4' && <a className="clip-credit" href="/showcase/CREDITS.txt" target="_blank" rel="noreferrer" aria-label="视频来源：Health TV，查看完整署名与许可">视频来源：Health TV</a>}
           {videoFile === '/showcase/goblet-squat.mp4' && <a className="clip-credit" href="/showcase/CREDITS.txt" target="_blank" rel="noreferrer">YMove</a>}
           <span className="demo">
             {preview ? '角色预览' : videoFile ? '录像分析 · 按原片计时' : !paused && live && video.status === 'tracking' ? '本地姿态追踪' : null}
@@ -361,6 +361,11 @@ export function Session({ exercise, history, gear, useCamera, videoFile, onSaved
         {saveError && <div className="panel-body" role="alert"><p>本组记录未保存。请先导出本次报告，或重试保存。</p><button className="pause-action" onClick={() => retrySave(n => n + 1)}>重试保存记录</button></div>}
         {live && (
           <div className="panel-body live-panel">
+            {!paused && !trial && !preview && analysis && <button className="pause-action trends-jump" onClick={() => {
+              const charts = document.getElementById('session-trends')
+              charts?.focus({ preventScroll: true })
+              charts?.scrollIntoView({ block: 'start' })
+            }}>查看过程曲线 ↓</button>}
             {!preview && (
               <>
                 <div className="live-panel-heading">
@@ -380,6 +385,8 @@ export function Session({ exercise, history, gear, useCamera, videoFile, onSaved
               <span>逐帧分析 · {Math.floor(video.recording.seconds)} / {Math.ceil(video.recording.duration)} 秒</span>
               <button className="pause-action" disabled={video.status !== 'tracking'} onClick={video.toggleRecordingPause}>{video.recording.paused ? '继续分析' : '暂停分析'}</button>
             </div>}
+            {!paused && !preview && analysis && !overlay && <ElbowTelemetry limb={limb} motion={video.motion} />}
+            {!trial && !preview && analysis && <div id="session-trends" tabIndex={-1} aria-label="过程曲线" className={overlay ? 'mobile-live-trends' : undefined}><LiveTrends active={!paused && video.fresh && video.status === 'tracking' && frame.visible} samples={trends.current.samples} reps={recorder.current.reps} plan={plan} limb={limb} calibrated={!calibrating} /></div>}
             {!paused && calibrating && !preview && video.status === 'tracking' && framing && (
               <section className="framing" aria-label="取景检查">
                 <h3>取景检查</h3>
@@ -409,8 +416,6 @@ export function Session({ exercise, history, gear, useCamera, videoFile, onSaved
               {trialCue.text}
               {trialCue.target && calibrationRef.current && <TrialTarget format={trial.format} calibration={calibrationRef.current} exercise={exercise.id} />}
             </div>}
-            {!paused && !preview && analysis && !overlay && <ElbowTelemetry limb={limb} motion={video.motion} />}
-            {!trial && !preview && analysis && <div className={overlay ? 'mobile-live-trends' : undefined}><LiveTrends active={!paused && video.fresh && video.status === 'tracking' && frame.visible} samples={trends.current.samples} reps={recorder.current.reps} plan={plan} limb={limb} calibrated={!calibrating} /></div>}
             {!videoFile && !preview && !trial && (paused || video.status === 'tracking') && (
               <button className="pause-action" onClick={togglePause}>{paused ? '继续训练' : '暂停训练'}</button>
             )}

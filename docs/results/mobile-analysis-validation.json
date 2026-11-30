@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-30",
+  "baselineCommit": "6088bee1396512293d641126db41e3a95391557a",
+  "environment": "Allocated HPC CPU nodes; no local inference, tests, build or browser rendering",
+  "jobs": {"testsBuildAndTenBrowserFlows": "941972", "expandedOverlayCheck": "942011", "finalLocalGuide": "942042"},
+  "allJobsCompletedWithExitZero": true,
+  "unitTestsPassed": 213,
+  "testFilesPassed": 33,
+  "productionBuildPassed": true,
+  "distinctBrowserScenariosPassed": 10,
+  "additionalRun": "overlay-side repeated with 390x844, 768x1024, 844x390 and 1440x1000 layouts, scroll/focus, analysis-mode switching and original attribution content",
+  "guide": {"sections": 20, "imagesDecoded": 36, "desktopAndMobileOverflow": false, "directoryLinkChecked": true},
+  "productionSourceSha256": {
+    "ui/src/screens/Session.tsx": "c85393e79b91791afad958d19ea47a59105a6803efee8822f3f0a847d83e0397",
+    "ui/src/screens/RowLab.tsx": "bee8be3534874cc6be010bd8599f70c122fb90fe5d06ea393c4b304fab0fb810",
+    "ui/src/training/training.css": "ed7fbeb00b789aceee8d7bbb97861845e649d921b0ee66fc3d0ac77bc37f148a"
+  },
+  "expandedBrowserScriptSha256": "7f5b276951306d2eb787da2357ae4ab09b3c1b0f2cbace6fcaf663fc60d42ade",
+  "reproduction": "The pre-change browser run failed waiting for the absent chart-entry button; remaining scenarios were cancelled after this expected failure was captured. The revised production source passes. The final script adds portrait/landscape and attribution checks after the ten-scenario run started; these additions pass in the separate expanded run.",
+  "limits": "Recognition and reward logic unchanged. No new eighteen-file cohort run, unseen-video result, live-phone performance claim or participant-benefit claim. Previous recognition results remain historical. Local guide is maintained outside the Git repository."
+}

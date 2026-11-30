@@ -1,0 +1,72 @@
+[
+  {
+    "name": "overlay-side",
+    "pass": true,
+    "seconds": 18.483,
+    "frames": 0,
+    "callbackToNextAnimationFrameP95ms": null
+  },
+  {
+    "name": "exit-demo",
+    "pass": true,
+    "seconds": 0.852,
+    "frames": 0,
+    "callbackToNextAnimationFrameP95ms": null
+  },
+  {
+    "name": "manual-history",
+    "pass": true,
+    "seconds": 0.353,
+    "frames": 0,
+    "callbackToNextAnimationFrameP95ms": null
+  },
+  {
+    "name": "privacy",
+    "pass": true,
+    "seconds": 0.491,
+    "frames": 0,
+    "callbackToNextAnimationFrameP95ms": null
+  },
+  {
+    "name": "camera-denied",
+    "pass": true,
+    "seconds": 0.246,
+    "frames": 0,
+    "callbackToNextAnimationFrameP95ms": null
+  },
+  {
+    "name": "pilot-summary",
+    "pass": true,
+    "seconds": 0.216,
+    "frames": 0,
+    "callbackToNextAnimationFrameP95ms": null
+  },
+  {
+    "name": "rep-text",
+    "pass": true,
+    "seconds": 116.628,
+    "frames": 0,
+    "callbackToNextAnimationFrameP95ms": null
+  },
+  {
+    "name": "rep-card",
+    "pass": true,
+    "seconds": 112.385,
+    "frames": 0,
+    "callbackToNextAnimationFrameP95ms": null
+  },
+  {
+    "name": "set-text",
+    "pass": true,
+    "seconds": 113.777,
+    "frames": 0,
+    "callbackToNextAnimationFrameP95ms": null
+  },
+  {
+    "name": "set-card",
+    "pass": true,
+    "seconds": 112.677,
+    "frames": 0,
+    "callbackToNextAnimationFrameP95ms": null
+  }
+]

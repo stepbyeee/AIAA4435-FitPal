@@ -4,6 +4,8 @@ FitPal now connects a chosen training goal to live evidence, an inspectable set 
 
 The [contribution scope](contribution-scope.md) distinguishes existing recognition and interface foundations from the added training workflow. The [failure analysis](recognition-failure-analysis.md) separates demonstrated software faults, observed difficult scenes and remedies that still require evaluation.
 
+The [mobile access follow-up](mobile-analysis.md) moves existing process charts ahead of framing controls and adds a direct scroll/focus entry on narrow or short displays. Source attribution uses readable labels while retaining the original credits. This follow-up does not change recognition or rewards, and clarifies that 22/36 is a previous repair result rather than a pre-handoff score.
+
 ## Original capabilities and added product behavior
 
 The original left/right elbow-angle values and angle curves are still visible alongside the new process charts in **分析** and **画中分析**. Personal range normalizes existing calibrated movement observations; torso tilt plots the existing eligible side-view observation. Neither chart is a new body detector or independent proof of form quality. Completed-repetition timing instead organizes the detected movement start and confirmed return into a per-attempt record.

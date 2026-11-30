@@ -1,5 +1,9 @@
 # Recognition continuity repair and failure analysis
 
+## Version provenance
+
+The 22/36 baseline is the previous repair version (`d569a33`), not the state before interactive-training work began. On this fixed cohort the recorded progression is 18/36 → 20/36 → 22/36 → 25/36. Even 18/36 was measured after interactive-training and recorded-video processing changes; it is not a measured pre-handoff score. The earlier UI comparison uses `1bfd47a`, which has no matching eighteen-file result here. Cumulative improvement over the first recorded cohort score is seven reference repetitions; this latest repair contributes three. No new recognition result is claimed by the subsequent mobile-layout and attribution changes.
+
 The fixed eighteen-recording development cohort changed from **22/36 matched, 14 missed and 0 unmatched confirmations** to **25/36 matched, 11 missed and 0 unmatched confirmations**. Calibration completion changed from 9 to 10 recordings. There were 0 lost previously matched windows. These are improvements to the existing recognition pipeline, not new pose estimation, new reward rules, or a claim that all remaining failures are solved. The seven previously unused recordings remain at 0/7 references in both versions; the separate historical positive controls retain 12/12. General recognition reliability remains unresolved.
 
 ## Two bounded repairs

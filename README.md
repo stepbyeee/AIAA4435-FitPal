@@ -8,6 +8,8 @@ FitPal tracks a workout on a laptop webcam. Its default coaching mode shows the 
 
 The [interactive training experience](docs/interactive-training.md) adds personal goals, live motion metrics, source-linked repetition review, experimental bilateral timing, explanations of the existing EXP rules and compact history trends. Its calculations and interface have separate reproducible checks; bilateral observations remain descriptive and do not earn rewards.
 
+[Mobile analysis access](docs/mobile-analysis.md) shows the direct chart entry, readable video attribution and why calibration or view limits can leave values unavailable. The counting progression 18/36 → 20/36 → 22/36 → 25/36 describes successive recorded checks during this development stage, not a measured comparison with the pre-handoff project.
+
 | | |
 |---|---|
 | **Team** | Jiaqi Li · Ray · Yueran Qiu | 
