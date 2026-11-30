@@ -1,0 +1,114 @@
+{
+  "date": "2026-11-30",
+  "environment": "Allocated HPC compute nodes, CPU-only Chromium",
+  "unitTests": 213,
+  "testFiles": 33,
+  "productionBuild": "passed",
+  "browserChecks": [
+    {
+      "name": "overlay-side",
+      "pass": true,
+      "seconds": 14.977,
+      "frames": 0,
+      "callbackToNextAnimationFrameP95ms": null
+    },
+    {
+      "name": "exit-demo",
+      "pass": true,
+      "seconds": 2.379,
+      "frames": 0,
+      "callbackToNextAnimationFrameP95ms": null
+    },
+    {
+      "name": "manual-history",
+      "pass": true,
+      "seconds": 2.062,
+      "frames": 0,
+      "callbackToNextAnimationFrameP95ms": null
+    },
+    {
+      "name": "privacy",
+      "pass": true,
+      "seconds": 0.837,
+      "frames": 0,
+      "callbackToNextAnimationFrameP95ms": null
+    },
+    {
+      "name": "camera-denied",
+      "pass": true,
+      "seconds": 0.615,
+      "frames": 0,
+      "callbackToNextAnimationFrameP95ms": null
+    },
+    {
+      "name": "pilot-summary",
+      "pass": true,
+      "seconds": 0.487,
+      "frames": 0,
+      "callbackToNextAnimationFrameP95ms": null
+    },
+    {
+      "name": "rep-text",
+      "pass": true,
+      "seconds": 108.664,
+      "frames": 0,
+      "callbackToNextAnimationFrameP95ms": null
+    },
+    {
+      "name": "rep-card",
+      "pass": true,
+      "seconds": 104.364,
+      "frames": 0,
+      "callbackToNextAnimationFrameP95ms": null
+    },
+    {
+      "name": "set-text",
+      "pass": true,
+      "seconds": 104.543,
+      "frames": 0,
+      "callbackToNextAnimationFrameP95ms": null
+    },
+    {
+      "name": "set-card",
+      "pass": true,
+      "seconds": 105.541,
+      "frames": 0,
+      "callbackToNextAnimationFrameP95ms": null
+    },
+    {
+      "name": "facilitator",
+      "pass": true,
+      "seconds": 187.639,
+      "frames": 0,
+      "callbackToNextAnimationFrameP95ms": null
+    }
+  ],
+  "primaryActualVideoRuns": 50,
+  "distinctVideosThisRound": 36,
+  "previousPositiveAndShortControls": 4,
+  "developmentVideos": 18,
+  "newHeldoutRecordings": 7,
+  "historicalAdditionalControls": 7,
+  "additionalVariants": 2,
+  "heldoutFormalReferences": 7,
+  "heldoutFormalReferenceBreakdown": {
+    "lat-pulldown": 2,
+    "squat": 5
+  },
+  "sourceFreeze": "recognition-continuity-freeze.json",
+  "poseModelSha256": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1",
+  "poseRuntimeVersion": "1.2.3",
+  "modelSharing": "Both checkouts use the same unchanged full model and runtime; heavy-model and IMAGE-mode experiments are diagnostic only.",
+  "limitations": "Provisional visual reference windows, not independent human ground truth. Repeated production groups are not independent participants. No tuning on new-recording outcomes. No general accuracy, live-camera throughput or participant-benefit claim. The earlier six-source result was not rerun. Four prior positive/short controls are rechecked only in the candidate, against their existing d569a33 outcomes.",
+  "runValidityNotes": [
+    "938617 did not deliver video frames because the private validation checkout public-assets symlink was incorrect; fixed before complete rerun. Not a recognition result.",
+    "938750 cancelled after identity review; 938808/938881/938914 cancelled when the global-relative candidate regressed Lifetime. Final candidate preserves original usable screen associations and is rerun completely.",
+    "939091 group 0 stopped when Chromium received SIGBUS; its partial output is excluded and the complete group is rerun with job-local temporary storage. This is infrastructure failure, not a recognition miss.",
+    "939524 failed before browser launch because that allocated node did not allow a /tmp directory; the batch wrapper now falls back to job-local /dev/shm and the audit is resubmitted. No recognition outcome was produced.",
+    "939636 group 1 candidate Chromium received SIGBUS before uploading the final file. The prior three completed records are retained; only the failed final upload is rerun in an isolated fresh browser process with unchanged source/media identities. The failed record is retained separately and rerun metadata is included. The cause of the native process crash is not established.",
+    "939781 stopped before inference because the isolated checkout lacked the historical control manifest; the unchanged prior manifest was copied and all four controls were resubmitted.",
+    "938684 completed two diagnostic app uploads, then an optional analysis helper was missing; these exploratory counts are not used as final candidate results."
+  ],
+  "mediaFileHashChecks": 36,
+  "referenceInterpretation": "The five squat-labelled new reference windows describe visible body cycles in cropped recordings, not independently confirmed full squat repetitions, depth or technique quality."
+}

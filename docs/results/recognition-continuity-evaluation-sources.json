@@ -1,0 +1,426 @@
+[
+  {
+    "file": "oksana-pulldown.mp4",
+    "exercise": "lat-pulldown",
+    "author": "Oksana Kyzyma",
+    "source": "https://www.pexels.com/video/woman-performing-lat-pulldown-in-gym-41237536/",
+    "download": "https://videos.pexels.com/video-files/41237536/17669111_2160_3840_30fps.mp4",
+    "windows": [
+      [
+        4.5,
+        6.5
+      ],
+      [
+        7.75,
+        10
+      ],
+      [
+        11.75,
+        13.75
+      ]
+    ],
+    "sceneNotes": "Initial partial pull and final incomplete pull excluded. Three complete cycles, no formal references. Front-oblique view.",
+    "previousProjectExposure": "No matching source ID or archive member found in existing project source manifests before evaluation",
+    "split": "new-recording-held-out",
+    "index": 0,
+    "preparedFile": "oksana-pulldown.mp4",
+    "control": true,
+    "referenceStatus": "Agent visual review at 0.25-second intervals, frozen before model evaluation; provisional, not independent human ground truth.",
+    "frozenBeforeEvaluation": true,
+    "sourceSha256": "224c14def3284712f962c8a0ec4e057d0818ec8f27b68691f473475922bcbfee",
+    "preparedSha256": "224c14def3284712f962c8a0ec4e057d0818ec8f27b68691f473475922bcbfee",
+    "preparation": "Complete original source without temporal clipping, looping or spatial crop."
+  },
+  {
+    "file": "kampus-pulldown.mp4",
+    "exercise": "lat-pulldown",
+    "author": "Kampus Production",
+    "source": "https://www.pexels.com/video/elderly-man-doing-exercise-at-the-gym-6892546/",
+    "download": "https://videos.pexels.com/video-files/6892546/6892546-uhd_2160_3840_25fps.mp4",
+    "windows": [
+      [
+        4.5,
+        7.25
+      ]
+    ],
+    "sceneNotes": "Initial bottom-position partial excluded. One complete cycle; final pull is not returned. Close face/torso framing crops elbows and wrists.",
+    "previousProjectExposure": "docs/results/replay-sources.json: earlier model comparison",
+    "split": "historical-control-recheck",
+    "index": 1,
+    "preparedFile": "kampus-pulldown.mp4",
+    "control": true,
+    "referenceStatus": "Agent visual review at 0.25-second intervals, frozen before model evaluation; provisional, not independent human ground truth.",
+    "frozenBeforeEvaluation": true,
+    "sourceSha256": "c07063875fa9f3b188be0d5d34eb60d35b0f5036f903d04d0562ba988fb2279d",
+    "preparedSha256": "c07063875fa9f3b188be0d5d34eb60d35b0f5036f903d04d0562ba988fb2279d",
+    "preparation": "Complete original source without temporal clipping, looping or spatial crop."
+  },
+  {
+    "file": "tima-squat.mp4",
+    "exercise": "squat",
+    "author": "Tima Miroshnichenko",
+    "source": "https://www.pexels.com/video/man-doing-barbell-squats-5319755/",
+    "download": "https://videos.pexels.com/video-files/5319755/5319755-uhd_3840_2160_25fps.mp4",
+    "windows": [
+      [
+        3,
+        5.25
+      ],
+      [
+        9,
+        11.5
+      ],
+      [
+        15.25,
+        17.75
+      ],
+      [
+        21.25,
+        23.5
+      ],
+      [
+        26.5,
+        28.25
+      ]
+    ],
+    "sceneNotes": "Five visible body lowering/return cycles. Knees and ankles are cropped; body motion references do not establish squat depth or form. Production-group independence from earlier stock clips is unknown.",
+    "previousProjectExposure": "No matching source ID or archive member found in existing project source manifests before evaluation",
+    "split": "new-recording-held-out",
+    "index": 2,
+    "preparedFile": "tima-squat.mp4",
+    "control": false,
+    "referenceStatus": "Agent visual review at 0.25-second intervals, frozen before model evaluation; provisional, not independent human ground truth.",
+    "frozenBeforeEvaluation": true,
+    "sourceSha256": "4ff2979888f0448bdc0656bab6b50d89a619e44c1f37632270ba0d0dc4d4da8f",
+    "preparedSha256": "4ff2979888f0448bdc0656bab6b50d89a619e44c1f37632270ba0d0dc4d4da8f",
+    "preparation": "Complete original source without temporal clipping, looping or spatial crop."
+  },
+  {
+    "file": "workout-0.mp4",
+    "exercise": "lat-pulldown",
+    "windows": [
+      [
+        2,
+        3.1
+      ]
+    ],
+    "sceneNotes": "Initial partial excluded; one complete cycle. ScottHermanFitness watermark, related to workout-1 and workout-2.",
+    "previousProjectExposure": "docs/results/replay-sources.json: earlier model comparison",
+    "split": "historical-control-recheck",
+    "index": 3,
+    "preparedFile": "workout-0.mp4",
+    "control": true,
+    "referenceStatus": "Agent visual review at 0.25-second intervals, frozen before model evaluation; provisional, not independent human ground truth.",
+    "frozenBeforeEvaluation": true,
+    "source": "https://huggingface.co/datasets/34data/workout-vids",
+    "sourceEntry": "lat pulldown/lat pulldown_1.mp4",
+    "sourceSha256": "9480b086255f005491b367d05d5ec8060daf618a727ee761aeed661b07bfea32",
+    "preparedSha256": "2bb8b29d141d419e8b26e1a91505ce1a60fa3dc31eb7c124787d2aa827a24eda",
+    "author": "Dataset uploader 34data; upstream rights and participant identity not established",
+    "preparation": "Whole source, scaled to fit 960 pixels preserving aspect ratio; no temporal clipping, looping or spatial crop."
+  },
+  {
+    "file": "workout-1.mp4",
+    "exercise": "lat-pulldown",
+    "windows": [
+      [
+        1.25,
+        2.5
+      ]
+    ],
+    "sceneNotes": "One complete cycle. Same visible performer/location as workout-0 and workout-2, not independent participants.",
+    "previousProjectExposure": "docs/results/replay-sources.json: earlier model comparison",
+    "split": "historical-control-recheck",
+    "index": 4,
+    "preparedFile": "workout-1.mp4",
+    "control": true,
+    "referenceStatus": "Agent visual review at 0.25-second intervals, frozen before model evaluation; provisional, not independent human ground truth.",
+    "frozenBeforeEvaluation": true,
+    "source": "https://huggingface.co/datasets/34data/workout-vids",
+    "sourceEntry": "lat pulldown/lat pulldown_2.mp4",
+    "sourceSha256": "05c348d0ee6edef95246d55dbeca5808fcd06410bfa4a31479a6ffdb8cd8d138",
+    "preparedSha256": "be357b241689017eb73141057d14d2728a4c30278c23100b16cd8f608b32dcc0",
+    "author": "Dataset uploader 34data; upstream rights and participant identity not established",
+    "preparation": "Whole source, scaled to fit 960 pixels preserving aspect ratio; no temporal clipping, looping or spatial crop."
+  },
+  {
+    "file": "workout-2.mp4",
+    "exercise": "lat-pulldown",
+    "windows": [
+      [
+        0.75,
+        2
+      ]
+    ],
+    "sceneNotes": "One complete cycle. Same visible performer/location as workout-0 and workout-1.",
+    "previousProjectExposure": "docs/results/replay-sources.json: earlier model comparison",
+    "split": "historical-control-recheck",
+    "index": 5,
+    "preparedFile": "workout-2.mp4",
+    "control": true,
+    "referenceStatus": "Agent visual review at 0.25-second intervals, frozen before model evaluation; provisional, not independent human ground truth.",
+    "frozenBeforeEvaluation": true,
+    "source": "https://huggingface.co/datasets/34data/workout-vids",
+    "sourceEntry": "lat pulldown/lat pulldown_3.mp4",
+    "sourceSha256": "3293236fdba8427474fd577e03ce0f545fcbdb09c9d7d0a91ad3cd9d065ff8a4",
+    "preparedSha256": "a28e3dfc5347351d2a257fd305cdaf446bc8941f39b5b8347c11feaec070c499",
+    "author": "Dataset uploader 34data; upstream rights and participant identity not established",
+    "preparation": "Whole source, scaled to fit 960 pixels preserving aspect ratio; no temporal clipping, looping or spatial crop."
+  },
+  {
+    "file": "workout-3.mp4",
+    "exercise": "lat-pulldown",
+    "windows": [
+      [
+        6.75,
+        9.5
+      ],
+      [
+        11.75,
+        13.75
+      ]
+    ],
+    "sceneNotes": "Initial partial excluded; two complete cycles. Side close view with handheld movement.",
+    "previousProjectExposure": "docs/results/replay-sources.json: earlier model comparison",
+    "split": "historical-control-recheck",
+    "index": 6,
+    "preparedFile": "workout-3.mp4",
+    "control": true,
+    "referenceStatus": "Agent visual review at 0.25-second intervals, frozen before model evaluation; provisional, not independent human ground truth.",
+    "frozenBeforeEvaluation": true,
+    "source": "https://huggingface.co/datasets/34data/workout-vids",
+    "sourceEntry": "lat pulldown/lat pulldown_27.mp4",
+    "sourceSha256": "ed3278c77f3f6026832b114e7b3ef28c06e81a1dc2a712b5341d7460dd71a543",
+    "preparedSha256": "cff68b4b25697a6b27d2ddf32d892a817e7bdc88ee2ef4c6e13ab05ea9656213",
+    "author": "Dataset uploader 34data; upstream rights and participant identity not established",
+    "preparation": "Whole source, scaled to fit 960 pixels preserving aspect ratio; no temporal clipping, looping or spatial crop."
+  },
+  {
+    "file": "workout-4.mp4",
+    "exercise": "lat-pulldown",
+    "windows": [
+      [
+        3,
+        6
+      ]
+    ],
+    "sceneNotes": "One complete cycle; final pull remains at bottom. Front-oblique close view, talking and long hold.",
+    "previousProjectExposure": "docs/results/replay-sources.json: earlier model comparison",
+    "split": "historical-control-recheck",
+    "index": 7,
+    "preparedFile": "workout-4.mp4",
+    "control": true,
+    "referenceStatus": "Agent visual review at 0.25-second intervals, frozen before model evaluation; provisional, not independent human ground truth.",
+    "frozenBeforeEvaluation": true,
+    "source": "https://huggingface.co/datasets/34data/workout-vids",
+    "sourceEntry": "lat pulldown/lat pulldown_40.mp4",
+    "sourceSha256": "02dff1e715388ffe34979b0c27ac1a57dfafc3a57764eded1f3b5f6cfd556348",
+    "preparedSha256": "57150521d2a95b1d562162a043a945d8b74fd17160c425392f237dc7650e24e6",
+    "author": "Dataset uploader 34data; upstream rights and participant identity not established",
+    "preparation": "Whole source, scaled to fit 960 pixels preserving aspect ratio; no temporal clipping, looping or spatial crop."
+  },
+  {
+    "file": "workout-5.mp4",
+    "exercise": "lat-pulldown",
+    "windows": [
+      [
+        1.25,
+        3
+      ],
+      [
+        4.5,
+        6
+      ],
+      [
+        7.5,
+        9.25
+      ]
+    ],
+    "sceneNotes": "Three complete cycles; final descent incomplete. Yellow-shirt performer with mirror, same visible production group as workout-7 and workout-8.",
+    "previousProjectExposure": "No matching source ID or archive member found in existing project source manifests before evaluation",
+    "split": "new-recording-held-out",
+    "index": 8,
+    "preparedFile": "workout-5.mp4",
+    "control": true,
+    "referenceStatus": "Agent visual review at 0.25-second intervals, frozen before model evaluation; provisional, not independent human ground truth.",
+    "frozenBeforeEvaluation": true,
+    "source": "https://huggingface.co/datasets/34data/workout-vids",
+    "sourceEntry": "lat pulldown/lat pulldown_46.mp4",
+    "sourceSha256": "bd0d55945cdb31a0e0b62be2504d773b5a5099b46f49d8a7644c2eed106c2ab5",
+    "preparedSha256": "a7843dcf75a19aa5198f690c8fd0817057ef0bf97314743458f4f07a66e3116d",
+    "author": "Dataset uploader 34data; upstream rights and participant identity not established",
+    "preparation": "Whole source, scaled to fit 960 pixels preserving aspect ratio; no temporal clipping, looping or spatial crop."
+  },
+  {
+    "file": "workout-6.mp4",
+    "exercise": "squat",
+    "windows": [
+      [
+        3,
+        4.25
+      ],
+      [
+        5.5,
+        6.75
+      ],
+      [
+        7.75,
+        9
+      ],
+      [
+        9.75,
+        11
+      ],
+      [
+        13.25,
+        14.5
+      ],
+      [
+        16.25,
+        17.5
+      ]
+    ],
+    "sceneNotes": "Six visible body lowering/return cycles, then rerack. Front view, mirror and background people; lower legs partly cropped.",
+    "previousProjectExposure": "No matching source ID or archive member found in existing project source manifests before evaluation",
+    "split": "new-recording-held-out",
+    "index": 9,
+    "preparedFile": "workout-6.mp4",
+    "control": false,
+    "referenceStatus": "Agent visual review at 0.25-second intervals, frozen before model evaluation; provisional, not independent human ground truth.",
+    "frozenBeforeEvaluation": true,
+    "source": "https://huggingface.co/datasets/34data/workout-vids",
+    "sourceEntry": "squat/squat_1.MOV",
+    "sourceSha256": "5cbc002fc514b97bcb56d8c8b2ae19deced00f3b0d3a3cfaeeecef4191ad8f00",
+    "preparedSha256": "d8e15a6637644d6a9fde215de604e7ed752ee35805999b576c02cbf85ca78ec2",
+    "author": "Dataset uploader 34data; upstream rights and participant identity not established",
+    "preparation": "Whole source, scaled to fit 960 pixels preserving aspect ratio; no temporal clipping, looping or spatial crop."
+  },
+  {
+    "file": "workout-7.mp4",
+    "exercise": "lat-pulldown",
+    "windows": [
+      [
+        1.5,
+        3.25
+      ],
+      [
+        5,
+        6.75
+      ]
+    ],
+    "sceneNotes": "Two complete cycles; final descent incomplete. Same visible performer/location as workout-5 and workout-8.",
+    "previousProjectExposure": "No matching source ID or archive member found in existing project source manifests before evaluation",
+    "split": "new-recording-held-out",
+    "index": 10,
+    "preparedFile": "workout-7.mp4",
+    "control": true,
+    "referenceStatus": "Agent visual review at 0.25-second intervals, frozen before model evaluation; provisional, not independent human ground truth.",
+    "frozenBeforeEvaluation": true,
+    "source": "https://huggingface.co/datasets/34data/workout-vids",
+    "sourceEntry": "lat pulldown/lat pulldown_49.mp4",
+    "sourceSha256": "0661c3e9ca8c2794718418c1a1fb2313fdbd7cccdb9057bdb9762cb64749a2b2",
+    "preparedSha256": "387c00bf7fd4fd51cc7387018ddec4907febc2099ab69d0a8b069563cf11b099",
+    "author": "Dataset uploader 34data; upstream rights and participant identity not established",
+    "preparation": "Whole source, scaled to fit 960 pixels preserving aspect ratio; no temporal clipping, looping or spatial crop."
+  },
+  {
+    "file": "workout-8.mp4",
+    "exercise": "lat-pulldown",
+    "windows": [
+      [
+        1.25,
+        3
+      ],
+      [
+        6.5,
+        9
+      ]
+    ],
+    "sceneNotes": "Two complete cycles, second includes long hold and on-video explanatory markings. Same visible performer/location as workout-5 and workout-7.",
+    "previousProjectExposure": "No matching source ID or archive member found in existing project source manifests before evaluation",
+    "split": "new-recording-held-out",
+    "index": 11,
+    "preparedFile": "workout-8.mp4",
+    "control": true,
+    "referenceStatus": "Agent visual review at 0.25-second intervals, frozen before model evaluation; provisional, not independent human ground truth.",
+    "frozenBeforeEvaluation": true,
+    "source": "https://huggingface.co/datasets/34data/workout-vids",
+    "sourceEntry": "lat pulldown/lat pulldown_48.mp4",
+    "sourceSha256": "a268286547832a18b8ae699cb1a372e887e051e29da233d9b178621389863bb6",
+    "preparedSha256": "bf877d88793317e04bda1ee995afd74820e3df47e499a913b4cc0bbb925fc8dd",
+    "author": "Dataset uploader 34data; upstream rights and participant identity not established",
+    "preparation": "Whole source, scaled to fit 960 pixels preserving aspect ratio; no temporal clipping, looping or spatial crop."
+  },
+  {
+    "file": "workout-9.mp4",
+    "exercise": "lat-pulldown",
+    "windows": [
+      [
+        1.25,
+        2.75
+      ],
+      [
+        3.75,
+        5.25
+      ],
+      [
+        6.5,
+        7.75
+      ]
+    ],
+    "sceneNotes": "Three complete cycles; last descent incomplete. Rear view; explanatory graphics in original source.",
+    "previousProjectExposure": "docs/results/replay-sources.json: earlier model comparison",
+    "split": "historical-control-recheck",
+    "index": 12,
+    "preparedFile": "workout-9.mp4",
+    "control": true,
+    "referenceStatus": "Agent visual review at 0.25-second intervals, frozen before model evaluation; provisional, not independent human ground truth.",
+    "frozenBeforeEvaluation": true,
+    "source": "https://huggingface.co/datasets/34data/workout-vids",
+    "sourceEntry": "lat pulldown/lat pulldown_30.mp4",
+    "sourceSha256": "54fd7be7a875be5bdbc144b321668c63e895aab17290b44562c7ecf6df89b4c7",
+    "preparedSha256": "51047522922b4aaf064d4edfbc6020b95f395479d2de25af757ab11bd854a57e",
+    "author": "Dataset uploader 34data; upstream rights and participant identity not established",
+    "preparation": "Whole source, scaled to fit 960 pixels preserving aspect ratio; no temporal clipping, looping or spatial crop."
+  },
+  {
+    "file": "jullian-vibrant.mp4",
+    "exercise": "lat-pulldown",
+    "author": "JULLIAN PRODUCTION",
+    "source": "https://www.pexels.com/video/intense-gym-workout-in-vibrant-setting-34568718/",
+    "download": "https://videos.pexels.com/video-files/34568718/14646194_1920_1080_25fps.mp4",
+    "windows": [
+      [
+        0.75,
+        1.75
+      ],
+      [
+        2.75,
+        4
+      ],
+      [
+        4.75,
+        6
+      ],
+      [
+        6.75,
+        8
+      ],
+      [
+        8.75,
+        10.25
+      ]
+    ],
+    "sceneNotes": "Five complete visible cycles; final descent/hold at 11-12 s does not return and is excluded. Dark rear-oblique view with modest camera movement. Same publisher as an earlier held-out recording; this is a new unused file, not a claim of publisher-independent or participant-independent evaluation.",
+    "previousProjectExposure": "No matching source ID or archive member found in existing project source manifests before evaluation",
+    "split": "new-recording-held-out",
+    "index": 13,
+    "preparedFile": "jullian-vibrant.mp4",
+    "control": false,
+    "referenceStatus": "Agent visual review at 0.25-second intervals, frozen before model evaluation; provisional, not independent human ground truth.",
+    "frozenBeforeEvaluation": true,
+    "sourceSha256": "5bd5742d1964b874d147bbc2068a0bb8013083919e9843e2792e62e00a7ed0ae",
+    "preparedSha256": "5bd5742d1964b874d147bbc2068a0bb8013083919e9843e2792e62e00a7ed0ae",
+    "preparation": "Complete original source without temporal clipping, looping or spatial crop."
+  }
+]

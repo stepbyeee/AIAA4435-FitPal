@@ -9,7 +9,7 @@ const clips=JSON.parse(await readFile(manifestPath,'utf8')),media=resolve(mediaP
 await mkdir(output,{recursive:true});
 const origin=process.env.FITPAL_URL??'http://127.0.0.1:5190';
 const browser=await chromium.launch({executablePath:process.env.FITPAL_CHROME,args:['--disable-webgl','--disable-gpu','--autoplay-policy=no-user-gesture-required']});
-const sourceHashes=Object.fromEntries(await Promise.all(['tracking/poseTracker.ts','tracking/recordedFrames.ts','perception/pulldown.ts','perception/squat.ts','analytics/motion.ts','screens/Session.tsx'].map(async path=>[path,createHash('sha256').update(await readFile('src/'+path)).digest('hex')])));
+const sourceHashes=Object.fromEntries(await Promise.all(['tracking/poseTracker.ts','tracking/recordedFrames.ts','tracking/armOcclusion.ts','perception/pulldown.ts','perception/pulldownUpperArm.ts','perception/squat.ts','analytics/motion.ts','screens/Session.tsx'].map(async path=>[path,createHash('sha256').update(await readFile('src/'+path)).digest('hex')])));
 const results=[];
 try{
  for(const clip of clips){

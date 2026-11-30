@@ -113,7 +113,7 @@ Video is processed on device. The optional language model receives permitted obs
 
 ## Evaluation
 
-The latest [recorded-pose recovery and source-held-out check](docs/recording-recovery.md) improved the fixed development cohort from 20/36 to 22/36 matched formal repetitions, with no previously matched windows lost. Four new source groups matched 12/12 in both versions; only their two pulldown clips supply formal references. The [earlier calibration repair](docs/recognition-reliability.md) changed development matching from 18/36 to 20/36, while its separate six-source check remained 2/10. Those six sources were not rerun for the latest candidate. General recognition reliability remains unresolved; these provisional matches do not establish the gates below.
+The latest [recognition continuity repair](docs/recognition-continuity.md) changes the fixed eighteen-file development cohort from 22/36 to 25/36, with 11 misses, 0 unmatched confirmations and no lost old windows. Seven previously unused files change from 0/7 to 0/7; their seven references comprise two pulldowns and five visible body cycles in cropped squat recordings, not verified full-squat quality. Seven additional historical shorts have no formal-reference denominator. Four previous positive/short controls are rechecked in the candidate at 12/12 against their earlier 12/12; these are separate historical regression checks. The earlier six-source 2/10 result remains historical. [Failure categories and remedies](docs/recognition-failure-analysis.md) distinguish demonstrated software faults from unresolved scene causes. General recognition reliability remains unresolved; these provisional matches do not establish the gates below.
 
 **Technical gates** — the system does not advance to the user study until these pass:
 
@@ -151,6 +151,8 @@ The targets above are the team's proposal goals. Current performance varies by c
 From `ui/`, run `npm ci`, `npm run setup:pose` and `npm run dev`. Open the replay library on the home screen to try the included real-video pulldown and squat examples without granting camera access. The seated-row experiment also has its own demo.
 
 - [Browser usage and reproducible checks](ui/README.md)
+- [Contribution scope: existing foundations and added interaction](docs/contribution-scope.md)
+- [Failure categories, evidence boundaries and proposed remedies](docs/recognition-failure-analysis.md)
 - [Pretrained pose model comparison](docs/model-comparison.md) and [MoveNet Lightning](docs/movenet-benchmark.md)
 - [Classroom pilot protocol](docs/pilot.md) and [local dataset annotation](docs/local-video-labeling.md)
 

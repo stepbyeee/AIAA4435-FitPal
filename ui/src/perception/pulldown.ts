@@ -120,12 +120,12 @@ function createSideTrack(side: Side, fixed?: Calibration, assessForm = false, co
     // Retain the last observed calibration position across an empty frame.
     if (!fixed && sample) calibrationAnchor = sample
     if (lastSampleTime !== null && timestampMs - lastSampleTime > MAX_FRAME_GAP_MS) loseTracking()
-    // Calibration can re-arm from a directly observed top after a brief detector
-    // dropout. The first returning frame must itself match the prior top on this
-    // side. An active descent/return always follows the interrupted-attempt path.
-    if (!sample && !fixed && !attempt && previousArm && lastSampleTime !== null
+    // An idle dropout may re-arm only from a directly observed matching top.
+    // A calibrated set can wait briefly for a second stable overhead observation;
+    // an active descent/return always follows the interrupted-attempt path.
+    if (!sample && !attempt && previousArm && lastSampleTime !== null
       && ((topPose && topReady && Math.abs(previousArm.angle - topPose.angle) <= 9)
-        || (previousArm.normalizedLift >= OVERHEAD_WRIST_HEIGHT && previousArm.angle >= 132))) {
+        || (!fixed && previousArm.normalizedLift >= OVERHEAD_WRIST_HEIGHT && previousArm.angle >= 132))) {
       recentlyRaised = { arm: previousArm, time: lastSampleTime }
     }
     previousArm = sample
@@ -142,9 +142,15 @@ function createSideTrack(side: Side, fixed?: Calibration, assessForm = false, co
       if (timestampMs - time <= 250 && Math.abs(sample.angle - arm.angle) <= 9
         && (Math.abs(sample.lift - arm.lift) <= 0.04 || sameOverhead)
         && Math.hypot(sample.shoulder.x - arm.shoulder.x, sample.shoulder.y - arm.shoulder.y) <= 0.06) {
-        topAngle = sample.angle
+        topAngle = fixed?.thetaTop ?? sample.angle
         topPose = { angle: sample.angle, lift: sample.lift, normalizedLift: sample.normalizedLift }
         topReady = true
+      } else if (fixed && timestampMs - time <= 250 && sameOverhead
+        && sample.angle >= fixed.thetaTop - bounded(0.24 * (fixed.thetaTop - fixed.thetaBottom), 5, 26)
+        && Math.hypot(sample.shoulder.x - arm.shoulder.x, sample.shoulder.y - arm.shoulder.y) <= 0.06) {
+        // Keep only the idle reference, never a missing frame or an active rep.
+        // A subsequent observation must still satisfy the original matching gate.
+        recentlyRaised = { arm, time }
       }
     }
 

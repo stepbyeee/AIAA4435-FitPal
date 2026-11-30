@@ -521,6 +521,50 @@ function overheadPose(flexion: number, zoom = 1): Landmark[] {
   return p
 }
 
+describe('formal pulldown idle-gap recovery', () => {
+  function replay(gapFrames = 1, moved = false) {
+    const track = createPulldown({ side: 'left', thetaTop: 175, thetaBottom: 35 })
+    let timestampMs = 0
+    const send = (angle: number | null, offset = 0) => {
+      const landmarks = angle === null ? null : overheadPose(angle)
+      if (landmarks) for (const p of landmarks) p.x += offset
+      timestampMs += 1000 / 15
+      return track.accept({ landmarks, width: WIDTH, height: HEIGHT, timestampMs })
+    }
+    for (const angle of [175, 175, 175, 169, 169]) send(angle)
+    for (let i = 0; i < gapFrames; i++) send(null)
+    const offset = moved ? 0.2 : 0
+    for (const angle of [159, 163, 157, 145, 124, 107, 87, 62, 40, 35, 35, 45, 65, 90, 120, 150, 169, 175, 175]) send(angle, offset)
+    return track.endSet()
+  }
+
+  it('recovers a short idle dropout when the same overhead pose is directly seen on the second returning frame', () => {
+    expect(replay().reps).toMatchObject([{ status: 'verified' }])
+  })
+
+  it('does not preserve a starting pose across a long absence or a moved person', () => {
+    expect(replay(5).reps.filter(r => r.status === 'verified')).toEqual([])
+    expect(replay(1, true).reps.filter(r => r.status === 'verified')).toEqual([])
+  })
+
+  it('does not extend the original idle deadline after an unmatched overhead frame and another dropout', () => {
+    const track = createPulldown({ side: 'left', thetaTop: 175, thetaBottom: 35 })
+    let timestampMs = 0
+    for (const angle of [175,175,175,169,169,null,159,null,163,157,145,124,107,87,62,40,35,35,45,65,90,120,150,169,175,175]) {
+      timestampMs += 1000 / 15
+      track.accept({ landmarks: angle === null ? null : overheadPose(angle), timestampMs, width: WIDTH, height: HEIGHT })
+    }
+    expect(track.endSet().reps).toEqual([])
+  })
+
+  it('does not turn an interrupted active repetition into a verified repetition', () => {
+    const track = input(calibration)
+    track.hold(160); track.move(160, 80); track.hold(80)
+    track.frame(null); track.move(80, 160); track.hold(160)
+    expect(track.endSet().reps).toMatchObject([{ status: 'cannot_verify' }])
+  })
+})
+
 describe('pulldown with continuously moving overhead turns', () => {
   const stroke = [139, 115, 92, 74, 62, 71, 92, 119, 144, 156]
 

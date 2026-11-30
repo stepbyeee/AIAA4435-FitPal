@@ -2,6 +2,8 @@
 
 FitPal now connects a chosen training goal to live evidence, an inspectable set review, one next-set focus, bounded rewards and saved progress. This layer consumes the existing perception outputs; it does not replace the calibrated counters or claim a newly trained pose model.
 
+The [contribution scope](contribution-scope.md) distinguishes existing recognition and interface foundations from the added training workflow. The [failure analysis](recognition-failure-analysis.md) separates demonstrated software faults, observed difficult scenes and remedies that still require evaluation.
+
 ## Original capabilities and added product behavior
 
 The original left/right elbow-angle values and angle curves are still visible alongside the new process charts in **分析** and **画中分析**. Personal range normalizes existing calibrated movement observations; torso tilt plots the existing eligible side-view observation. Neither chart is a new body detector or independent proof of form quality. Completed-repetition timing instead organizes the detected movement start and confirmed return into a per-attempt record.
@@ -110,3 +112,9 @@ The [recognition repair report](recognition-reliability.md) separates actual cou
 ### Recorded-pose recovery follow-up
 
 The [recording recovery report](recording-recovery.md) documents one bounded retry of an empty pose result on the same paused image, preserving one published source observation and leaving live-camera inputs unchanged. It raises development matching from 20/36 to 22/36 with no lost matched windows or unmatched confirmations; calibration still completes on nine clips. Future Fitness changes from 1/2 to 2/2, and Dynamic from 0/2 to 1/2 with earlier calibration. A fresh paired Dynamic rerun reproduces that latter improvement. Four new source groups remain 12/12 in both versions, with formal references only in their two pulldown clips. The previous six-source result is historical, not a current-version rerun. All 205 tests, the build and eleven browser scenarios passed on allocated HPC nodes. No new display, EXP formula or wardrobe policy is introduced by this follow-up.
+
+### Observed-pose continuity and failure analysis
+
+The [current continuity report](recognition-continuity.md) documents bounded idle-top recovery and a narrow shoulder-relative rescue that preserves valid original arm associations. Actual development matching changes from 22/36 to 25/36, with 11 misses, 0 unmatched confirmations and all old windows retained. Calibration completion increases from 9 to 10 recordings. This modifies existing recognition, not UI display or reward rules.
+
+Seven previously unused files change from 0/7 to 0/7, separately from seven historical short controls and the candidate-only recheck of four earlier positive/short controls at 12/12. Cropped squat body-cycle references do not establish full-squat accuracy, and repeat producers do not establish person-independent performance. All 213 tests, the build and eleven browser flows passed on HPC; 50 primary fresh actual-file runs cover 36 files. Native-process failures are retained as run-validity notes and rerun with unchanged candidate/media. The [scope](contribution-scope.md) and [failure classification](recognition-failure-analysis.md) distinguish original foundations, actual additions, rejected alternatives and future research.

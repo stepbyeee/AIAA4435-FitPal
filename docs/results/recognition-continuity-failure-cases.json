@@ -1,0 +1,530 @@
+{
+  "date": "2026-11-30",
+  "cases": [
+    {
+      "index": 0,
+      "category": "brief-idle-tracking-loss",
+      "evidenceLevel": "direct captured-frame state diagnosis",
+      "observation": "Raised idle arm observed through 17.333 s, absent at 17.400 s, then returns before the last pull. Fixed-calibration readiness was lost.",
+      "implementedRemedy": "Retain only the original idle-top reference for at most 250 ms; require a directly matching same-side top before arming. Do not repair an interrupted active rep.",
+      "furtherWork": "Independent manually labelled live-camera interruption recordings; current evidence is recorded-file analysis.",
+      "file": "dynamic-dual-pulldown.mp4",
+      "before": {
+        "calibration": {
+          "side": "left",
+          "thetaTop": 175.15849836682423,
+          "thetaBottom": 35.48333931243784
+        },
+        "calibrationEndSec": 12.533333333333333,
+        "countCheck": {
+          "expected": 2,
+          "matched": 1,
+          "missed": 1,
+          "unmatched": 0,
+          "matches": [
+            {
+              "window": [
+                14.64,
+                16.58
+              ],
+              "event": 16.46666666666667
+            }
+          ],
+          "misses": [
+            [
+              19.47,
+              21.63
+            ]
+          ],
+          "unmatchedTimes": []
+        }
+      },
+      "after": {
+        "calibration": {
+          "side": "left",
+          "thetaTop": 175.15849836682423,
+          "thetaBottom": 35.48333931243784
+        },
+        "calibrationEndSec": 12.533333333333333,
+        "countCheck": {
+          "expected": 2,
+          "matched": 2,
+          "missed": 0,
+          "unmatched": 0,
+          "matches": [
+            {
+              "window": [
+                14.64,
+                16.58
+              ],
+              "event": 16.46666666666667
+            },
+            {
+              "window": [
+                19.47,
+                21.63
+              ],
+              "event": 21.333333333333332
+            }
+          ],
+          "misses": [],
+          "unmatchedTimes": []
+        }
+      },
+      "gainedWindows": [
+        [
+          19.47,
+          21.63
+        ]
+      ],
+      "lostPreviouslyMatchedWindows": []
+    },
+    {
+      "index": 6,
+      "category": "screen-position-dependent-arm-association",
+      "evidenceLevel": "same-frame raw versus filtered diagnosis",
+      "observation": "During camera pan, high-confidence wrist and shoulder translate together while the old learned screen lane rejects the arm. Raw-versus-filtered diagnostic isolates one contributing downstream gate, not all misses.",
+      "implementedRemedy": "Retain valid original screen associations and their upper-arm fallback. Only otherwise try shoulder-relative rescue, rejecting shared-source conflicts and isolated cross-side relabelling. A global relative replacement regressed Lifetime and was rejected.",
+      "furtherWork": "Independently label remaining incorrect/missing joints and calibration resets. The diagnostic bypass produced more counts but is unsafe as a product fix and was not adopted.",
+      "file": "pexels-35585697.mp4",
+      "before": {
+        "calibration": null,
+        "calibrationEndSec": null,
+        "countCheck": {
+          "expected": 5,
+          "matched": 0,
+          "missed": 5,
+          "unmatched": 0,
+          "matches": [],
+          "misses": [
+            [
+              8.75,
+              9.34
+            ],
+            [
+              10.07,
+              10.74
+            ],
+            [
+              11.41,
+              12.06
+            ],
+            [
+              12.72,
+              13.42
+            ],
+            [
+              14.04,
+              14.64
+            ]
+          ],
+          "unmatchedTimes": []
+        }
+      },
+      "after": {
+        "calibration": {
+          "side": "right",
+          "thetaTop": 166.42656356935592,
+          "thetaBottom": 68.97151713979557
+        },
+        "calibrationEndSec": 12,
+        "countCheck": {
+          "expected": 5,
+          "matched": 2,
+          "missed": 3,
+          "unmatched": 0,
+          "matches": [
+            {
+              "window": [
+                12.72,
+                13.42
+              ],
+              "event": 13.266666666666666
+            },
+            {
+              "window": [
+                14.04,
+                14.64
+              ],
+              "event": 14.6
+            }
+          ],
+          "misses": [
+            [
+              8.75,
+              9.34
+            ],
+            [
+              10.07,
+              10.74
+            ],
+            [
+              11.41,
+              12.06
+            ]
+          ],
+          "unmatchedTimes": []
+        }
+      },
+      "gainedWindows": [
+        [
+          12.72,
+          13.42
+        ],
+        [
+          14.04,
+          14.64
+        ]
+      ],
+      "lostPreviouslyMatchedWindows": []
+    },
+    {
+      "index": 3,
+      "category": "edited-view-and-incomplete-observation",
+      "evidenceLevel": "observed scene feature; not isolated sole cause",
+      "observation": "Source switches camera views near 5 and 8 seconds. Reference includes five displayed cycles, not proof of an uninterrupted physical set.",
+      "implementedRemedy": null,
+      "furtherWork": "Evaluate each continuous shot separately and report fresh calibration cost without silently changing the legacy benchmark denominator; verify pose quality within each shot.",
+      "file": "adelaide-parks.mp4",
+      "before": {
+        "calibration": null,
+        "calibrationEndSec": null,
+        "countCheck": {
+          "expected": 2,
+          "matched": 0,
+          "missed": 2,
+          "unmatched": 0,
+          "matches": [],
+          "misses": [
+            [
+              12.49,
+              14.16
+            ],
+            [
+              15.75,
+              17.03
+            ]
+          ],
+          "unmatchedTimes": []
+        }
+      },
+      "after": {
+        "calibration": null,
+        "calibrationEndSec": null,
+        "countCheck": {
+          "expected": 2,
+          "matched": 0,
+          "missed": 2,
+          "unmatched": 0,
+          "matches": [],
+          "misses": [
+            [
+              12.49,
+              14.16
+            ],
+            [
+              15.75,
+              17.03
+            ]
+          ],
+          "unmatchedTimes": []
+        }
+      },
+      "gainedWindows": [],
+      "lostPreviouslyMatchedWindows": []
+    },
+    {
+      "index": 4,
+      "category": "high-view-projection-and-occlusion",
+      "evidenceLevel": "observed scene feature; causal contribution unresolved",
+      "observation": "High rear camera view with overlapping arm/equipment projection; independent-image and heavy-model diagnostic runs still fail calibration.",
+      "implementedRemedy": null,
+      "furtherWork": "Label raw joints against source images, compare synchronized views of the same movement, and test view-appropriate observation gates on separate sources. Do not relabel or exclude the clip to improve scores.",
+      "file": "mixkit-100549.mp4",
+      "before": {
+        "calibration": null,
+        "calibrationEndSec": null,
+        "countCheck": {
+          "expected": 2,
+          "matched": 0,
+          "missed": 2,
+          "unmatched": 0,
+          "matches": [],
+          "misses": [
+            [
+              12.28,
+              13.64
+            ],
+            [
+              15.1,
+              16.49
+            ]
+          ],
+          "unmatchedTimes": []
+        }
+      },
+      "after": {
+        "calibration": null,
+        "calibrationEndSec": null,
+        "countCheck": {
+          "expected": 2,
+          "matched": 0,
+          "missed": 2,
+          "unmatched": 0,
+          "matches": [],
+          "misses": [
+            [
+              12.28,
+              13.64
+            ],
+            [
+              15.1,
+              16.49
+            ]
+          ],
+          "unmatchedTimes": []
+        }
+      },
+      "gainedWindows": [],
+      "lostPreviouslyMatchedWindows": []
+    },
+    {
+      "index": 14,
+      "category": "multiple-people-and-leg-occlusion",
+      "evidenceLevel": "observed scene feature; identity error not independently labelled",
+      "observation": "Athlete, spotter and equipment overlap; selected leg evidence is incomplete. Earlier two-pose diagnostic did not reliably yield a usable second subject.",
+      "implementedRemedy": null,
+      "furtherWork": "Label target identity and leg joints separately; evaluate explicit target selection and temporal identity retention. Retain false-positive checks for the adjacent person.",
+      "file": "szat-front.webm",
+      "before": {
+        "calibration": null,
+        "calibrationEndSec": null,
+        "countCheck": {
+          "expected": 4,
+          "matched": 0,
+          "missed": 4,
+          "unmatched": 0,
+          "matches": [],
+          "misses": [
+            [
+              20.4,
+              22.3
+            ],
+            [
+              24.8,
+              27
+            ],
+            [
+              29.9,
+              31.8
+            ],
+            [
+              34.4,
+              36.8
+            ]
+          ],
+          "unmatchedTimes": []
+        }
+      },
+      "after": {
+        "calibration": null,
+        "calibrationEndSec": null,
+        "countCheck": {
+          "expected": 4,
+          "matched": 0,
+          "missed": 4,
+          "unmatched": 0,
+          "matches": [],
+          "misses": [
+            [
+              20.4,
+              22.3
+            ],
+            [
+              24.8,
+              27
+            ],
+            [
+              29.9,
+              31.8
+            ],
+            [
+              34.4,
+              36.8
+            ]
+          ],
+          "unmatchedTimes": []
+        }
+      },
+      "gainedWindows": [],
+      "lostPreviouslyMatchedWindows": []
+    }
+  ],
+  "newRecordingFailures": [
+    {
+      "index": 2,
+      "file": "tima-squat.mp4",
+      "category": "cropped-leg-body-cycle-reference",
+      "evidenceLevel": "observed scene features; joint/identity root cause not independently established",
+      "implementedRemedy": null,
+      "furtherWork": "Visible body cycles with knees/ankles cropped; not proof of complete squat technique. Independently annotate visible joints and compare complete-leg views of the same movement.",
+      "before": {
+        "calibration": null,
+        "calibrationEndSec": null,
+        "countCheck": {
+          "expected": 2,
+          "matched": 0,
+          "missed": 2,
+          "unmatched": 0,
+          "matches": [],
+          "misses": [
+            [
+              21.25,
+              23.5
+            ],
+            [
+              26.5,
+              28.25
+            ]
+          ],
+          "unmatchedTimes": []
+        }
+      },
+      "after": {
+        "calibration": null,
+        "calibrationEndSec": null,
+        "countCheck": {
+          "expected": 2,
+          "matched": 0,
+          "missed": 2,
+          "unmatched": 0,
+          "matches": [],
+          "misses": [
+            [
+              21.25,
+              23.5
+            ],
+            [
+              26.5,
+              28.25
+            ]
+          ],
+          "unmatchedTimes": []
+        }
+      }
+    },
+    {
+      "index": 9,
+      "file": "workout-6.mp4",
+      "category": "partial-leg-observation-and-scene-clutter",
+      "evidenceLevel": "observed scene features; joint/identity root cause not independently established",
+      "implementedRemedy": null,
+      "furtherWork": "Front rack/mirror scene with partly cropped legs. Check observed leg joints and target identity independently before attributing failure to the view or reflection.",
+      "before": {
+        "calibration": null,
+        "calibrationEndSec": null,
+        "countCheck": {
+          "expected": 3,
+          "matched": 0,
+          "missed": 3,
+          "unmatched": 0,
+          "matches": [],
+          "misses": [
+            [
+              9.75,
+              11
+            ],
+            [
+              13.25,
+              14.5
+            ],
+            [
+              16.25,
+              17.5
+            ]
+          ],
+          "unmatchedTimes": []
+        }
+      },
+      "after": {
+        "calibration": null,
+        "calibrationEndSec": null,
+        "countCheck": {
+          "expected": 3,
+          "matched": 0,
+          "missed": 3,
+          "unmatched": 0,
+          "matches": [],
+          "misses": [
+            [
+              9.75,
+              11
+            ],
+            [
+              13.25,
+              14.5
+            ],
+            [
+              16.25,
+              17.5
+            ]
+          ],
+          "unmatchedTimes": []
+        }
+      }
+    },
+    {
+      "index": 13,
+      "file": "jullian-vibrant.mp4",
+      "category": "dark-rear-oblique-view",
+      "evidenceLevel": "observed scene features; joint/identity root cause not independently established",
+      "implementedRemedy": null,
+      "furtherWork": "Dark rear-oblique pulldown view with modest camera movement. Check shoulder/elbow/wrist observations independently; illumination and view are observed features, not established sole causes.",
+      "before": {
+        "calibration": null,
+        "calibrationEndSec": null,
+        "countCheck": {
+          "expected": 2,
+          "matched": 0,
+          "missed": 2,
+          "unmatched": 0,
+          "matches": [],
+          "misses": [
+            [
+              6.75,
+              8
+            ],
+            [
+              8.75,
+              10.25
+            ]
+          ],
+          "unmatchedTimes": []
+        }
+      },
+      "after": {
+        "calibration": null,
+        "calibrationEndSec": null,
+        "countCheck": {
+          "expected": 2,
+          "matched": 0,
+          "missed": 2,
+          "unmatched": 0,
+          "matches": [],
+          "misses": [
+            [
+              6.75,
+              8
+            ],
+            [
+              8.75,
+              10.25
+            ]
+          ],
+          "unmatchedTimes": []
+        }
+      }
+    }
+  ],
+  "newRecordingAnalysisPolicy": "Descriptive post-evaluation failure classification only; no production retuning from these outcomes."
+}

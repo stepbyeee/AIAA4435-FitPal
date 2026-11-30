@@ -1,0 +1,359 @@
+{
+  "sourceHashes": {
+    "perception/pulldown.ts": "281a885631bec4c514cab6cf192862683666026a25836167634eb288a60d5d09",
+    "perception/pulldownUpperArm.ts": "a9608ccd6b96ed02f6b1b21edfc62a66fca069f5d93990ac28ef6b621ea1b6b5",
+    "perception/pulldownForm.ts": "70283e89e3eff80093c255b2caf10e8ec2c9ba8a33e5cc34cc3970ed260b01ab",
+    "perception/squat.ts": "e8da0ccf10415389ed1c5d84810c82662c534da7328c37750f4ca6f10d516700",
+    "tracking/armLandmarks.ts": "3c63a6e2844b632dd4282ce3d7ce4d3ebb36aeffb3409b5818c114aa4bf63095"
+  },
+  "method": "Replay the actual application-captured pose frames through the unchanged counter, preserving the calibration anchor. Assert identical UI counts before matching source completion timestamps to reference windows. No pose rerun or threshold changes.",
+  "results": [
+    {
+      "index": 0,
+      "file": "oksana-pulldown.mp4",
+      "calibration": null,
+      "calibrationEndSec": null,
+      "calibrationEvents": [
+        9.2,
+        12.666666666666666
+      ],
+      "calibrationCycles": 0,
+      "calibrationVisibleFraction": 0.9565217391304348,
+      "formalEvents": [],
+      "verified": 0,
+      "countCheck": {
+        "expected": 0,
+        "matched": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "matches": [],
+        "misses": [],
+        "unmatchedTimes": []
+      }
+    },
+    {
+      "index": 1,
+      "file": "kampus-pulldown.mp4",
+      "calibration": null,
+      "calibrationEndSec": null,
+      "calibrationEvents": [],
+      "calibrationCycles": 0,
+      "calibrationVisibleFraction": 0.2153846153846154,
+      "formalEvents": [],
+      "verified": 0,
+      "countCheck": {
+        "expected": 0,
+        "matched": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "matches": [],
+        "misses": [],
+        "unmatchedTimes": []
+      }
+    },
+    {
+      "index": 2,
+      "file": "tima-squat.mp4",
+      "calibration": null,
+      "calibrationEndSec": null,
+      "calibrationEvents": [],
+      "calibrationCycles": 0,
+      "calibrationVisibleFraction": 0,
+      "formalEvents": [],
+      "verified": 0,
+      "countCheck": {
+        "expected": 2,
+        "matched": 0,
+        "missed": 2,
+        "unmatched": 0,
+        "matches": [],
+        "misses": [
+          [
+            21.25,
+            23.5
+          ],
+          [
+            26.5,
+            28.25
+          ]
+        ],
+        "unmatchedTimes": []
+      }
+    },
+    {
+      "index": 3,
+      "file": "workout-0.mp4",
+      "calibration": null,
+      "calibrationEndSec": null,
+      "calibrationEvents": [
+        3.0666666666666664
+      ],
+      "calibrationCycles": 1,
+      "calibrationVisibleFraction": 1,
+      "formalEvents": [],
+      "verified": 0,
+      "countCheck": {
+        "expected": 0,
+        "matched": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "matches": [],
+        "misses": [],
+        "unmatchedTimes": []
+      }
+    },
+    {
+      "index": 4,
+      "file": "workout-1.mp4",
+      "calibration": null,
+      "calibrationEndSec": null,
+      "calibrationEvents": [
+        2.2666666666666666
+      ],
+      "calibrationCycles": 1,
+      "calibrationVisibleFraction": 1,
+      "formalEvents": [],
+      "verified": 0,
+      "countCheck": {
+        "expected": 0,
+        "matched": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "matches": [],
+        "misses": [],
+        "unmatchedTimes": []
+      }
+    },
+    {
+      "index": 5,
+      "file": "workout-2.mp4",
+      "calibration": null,
+      "calibrationEndSec": null,
+      "calibrationEvents": [
+        2
+      ],
+      "calibrationCycles": 1,
+      "calibrationVisibleFraction": 1,
+      "formalEvents": [],
+      "verified": 0,
+      "countCheck": {
+        "expected": 0,
+        "matched": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "matches": [],
+        "misses": [],
+        "unmatchedTimes": []
+      }
+    },
+    {
+      "index": 6,
+      "file": "workout-3.mp4",
+      "calibration": null,
+      "calibrationEndSec": null,
+      "calibrationEvents": [
+        9.333333333333334,
+        13.733333333333334
+      ],
+      "calibrationCycles": 2,
+      "calibrationVisibleFraction": 1,
+      "formalEvents": [],
+      "verified": 0,
+      "countCheck": {
+        "expected": 0,
+        "matched": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "matches": [],
+        "misses": [],
+        "unmatchedTimes": []
+      }
+    },
+    {
+      "index": 7,
+      "file": "workout-4.mp4",
+      "calibration": null,
+      "calibrationEndSec": null,
+      "calibrationEvents": [
+        6.333333333333333
+      ],
+      "calibrationCycles": 1,
+      "calibrationVisibleFraction": 0.9403973509933775,
+      "formalEvents": [],
+      "verified": 0,
+      "countCheck": {
+        "expected": 0,
+        "matched": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "matches": [],
+        "misses": [],
+        "unmatchedTimes": []
+      }
+    },
+    {
+      "index": 8,
+      "file": "workout-5.mp4",
+      "calibration": {
+        "side": "left",
+        "thetaTop": 168.5150564204391,
+        "thetaBottom": 56.27182025279125
+      },
+      "calibrationEndSec": 8.6,
+      "calibrationEvents": [
+        2.6,
+        5.533333333333333,
+        8.6
+      ],
+      "calibrationCycles": 3,
+      "calibrationVisibleFraction": 0.9923076923076923,
+      "formalEvents": [],
+      "verified": 0,
+      "countCheck": {
+        "expected": 0,
+        "matched": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "matches": [],
+        "misses": [],
+        "unmatchedTimes": []
+      }
+    },
+    {
+      "index": 9,
+      "file": "workout-6.mp4",
+      "calibration": null,
+      "calibrationEndSec": null,
+      "calibrationEvents": [],
+      "calibrationCycles": 0,
+      "calibrationVisibleFraction": 0.1870748299319728,
+      "formalEvents": [],
+      "verified": 0,
+      "countCheck": {
+        "expected": 3,
+        "matched": 0,
+        "missed": 3,
+        "unmatched": 0,
+        "matches": [],
+        "misses": [
+          [
+            9.75,
+            11
+          ],
+          [
+            13.25,
+            14.5
+          ],
+          [
+            16.25,
+            17.5
+          ]
+        ],
+        "unmatchedTimes": []
+      }
+    },
+    {
+      "index": 10,
+      "file": "workout-7.mp4",
+      "calibration": null,
+      "calibrationEndSec": null,
+      "calibrationEvents": [
+        2.8,
+        6.533333333333333
+      ],
+      "calibrationCycles": 2,
+      "calibrationVisibleFraction": 0.9076923076923077,
+      "formalEvents": [],
+      "verified": 0,
+      "countCheck": {
+        "expected": 0,
+        "matched": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "matches": [],
+        "misses": [],
+        "unmatchedTimes": []
+      }
+    },
+    {
+      "index": 11,
+      "file": "workout-8.mp4",
+      "calibration": null,
+      "calibrationEndSec": null,
+      "calibrationEvents": [
+        2.2666666666666666,
+        7.8
+      ],
+      "calibrationCycles": 2,
+      "calibrationVisibleFraction": 0.6875,
+      "formalEvents": [],
+      "verified": 0,
+      "countCheck": {
+        "expected": 0,
+        "matched": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "matches": [],
+        "misses": [],
+        "unmatchedTimes": []
+      }
+    },
+    {
+      "index": 12,
+      "file": "workout-9.mp4",
+      "calibration": {
+        "side": "left",
+        "thetaTop": 162.75675997723238,
+        "thetaBottom": 53.329912207038284
+      },
+      "calibrationEndSec": 7.666666666666667,
+      "calibrationEvents": [
+        2.6,
+        5.133333333333333,
+        7.666666666666667
+      ],
+      "calibrationCycles": 3,
+      "calibrationVisibleFraction": 1,
+      "formalEvents": [],
+      "verified": 0,
+      "countCheck": {
+        "expected": 0,
+        "matched": 0,
+        "missed": 0,
+        "unmatched": 0,
+        "matches": [],
+        "misses": [],
+        "unmatchedTimes": []
+      }
+    },
+    {
+      "index": 13,
+      "file": "jullian-vibrant.mp4",
+      "calibration": null,
+      "calibrationEndSec": null,
+      "calibrationEvents": [],
+      "calibrationCycles": 0,
+      "calibrationVisibleFraction": 0.20555555555555555,
+      "formalEvents": [],
+      "verified": 0,
+      "countCheck": {
+        "expected": 2,
+        "matched": 0,
+        "missed": 2,
+        "unmatched": 0,
+        "matches": [],
+        "misses": [
+          [
+            6.75,
+            8
+          ],
+          [
+            8.75,
+            10.25
+          ]
+        ],
+        "unmatchedTimes": []
+      }
+    }
+  ]
+}
