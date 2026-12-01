@@ -1,5 +1,7 @@
 # Recognition continuity repair and failure analysis
 
+**Data-scope correction (2026-12-01): the historical eighteen-file totals below mix pulldown-labelled clips and squats. They are not pulldown accuracy. Mixkit 100549 is now quarantined as unconfirmed/row-like motion; Adelaide references require shot-specific reannotation. These historical pooled denominators are superseded for pulldown claims; see [the scope audit](pulldown-data-scope.md). Raw application records remain unchanged.**
+
 ## Version provenance
 
 The 22/36 baseline is the previous repair version (`d569a33`), not the state before interactive-training work began. On this fixed cohort the recorded progression is 18/36 → 20/36 → 22/36 → 25/36. Even 18/36 was measured after interactive-training and recorded-video processing changes; it is not a measured pre-handoff score. The earlier UI comparison uses `1bfd47a`, which has no matching eighteen-file result here. Cumulative improvement over the first recorded cohort score is seven reference repetitions; this latest repair contributes three. No new recognition result is claimed by the subsequent mobile-layout and attribution changes.
@@ -20,7 +22,7 @@ Both changes operate on the shared observed-pose stream. Real-file results below
 
 **pexels-35585697.mp4:** 0/5 matched, 5 missed and 0 unmatched confirmations before; 2/5 matched, 3 missed and 0 unmatched confirmations after. Calibration completed at 12 seconds.
 
-Remaining missed formal references are: **adelaide-parks.mp4 2; mixkit-100549.mp4 2; pexels-35585697.mp4 3; szat-front.webm 4**. The Pexels repair allows calibration, but the three missed reference cycles occur before or around calibration completion and are not retained as formal counts. Calibration success alone must not be reported as complete counting recovery. Every old matched window is checked individually rather than relying only on the total.
+**Historical unmatched windows require scope correction before interpretation.** The old list was Adelaide 2, Mixkit 2, Pexels 3 and Szat front squat 4. Mixkit is now quarantined as unconfirmed motion; Adelaide needs continuous-shot reference annotation; squats remain separate. Only Pexels has confirmed pulldown motion with three existing provisional windows unmatched here, occurring before or around calibration completion. No replacement pooled pulldown accuracy is claimed; see [scope audit](pulldown-data-scope.md).
 
 ![Previous application: moving-camera recording ends before calibration completes](images/continuity-moving-before.png)
 

@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-01",
+  "commit": "6c448a243a9e73aad1d5f5c97e0f67ff041095a4",
+  "purpose": "Three existing-file application demonstrations; not a new independent cohort",
+  "environment": "CPU browser on allocated HPC compute nodes; screen recording included",
+  "referencePolicy": "First three complete reference cycles reserved for calibration. Existing provisional labels are not independently human-adjudicated.",
+  "results": [
+    {
+      "name": "go4it-rear.mp4",
+      "sha256": "04b1050fffcbc236314ad79290d7501db77cc592b36ba723e26b44bdcde5dacc",
+      "expected": 4,
+      "confirmed": 4,
+      "calibrated": true,
+      "measured": 4,
+      "elapsedSeconds": 239.354,
+      "historyUntouched": true,
+      "errors": []
+    },
+    {
+      "name": "pexels-35585697.mp4",
+      "sha256": "cadb3f11bc6e5ec282d58c8ac8ae1ac908bffef01a14c65f3555d58ea7f2e718",
+      "expected": 5,
+      "confirmed": 2,
+      "calibrated": true,
+      "measured": 2,
+      "elapsedSeconds": 155.755,
+      "historyUntouched": true,
+      "errors": []
+    },
+    {
+      "name": "mixkit-100549.mp4",
+      "sha256": "9a51060a0d0ee20cdbc16cb2480e1b5adf6b9a8786eea3854661b637da861e16",
+      "confirmed": 0,
+      "calibrated": false,
+      "elapsedSeconds": 155.064,
+      "historyUntouched": true,
+      "errors": [],
+      "historicalExpected": 2,
+      "expected": null,
+      "motionStatus": "unconfirmed-row-like",
+      "positivePulldownEligible": false
+    }
+  ],
+  "executionNotes": "First recording-tool download could not reach the network on the compute node; tool transferred without local execution. The combined job saved complete normal and moving-camera results before hitting its allocation time limit during the third clip. The third clip was restarted from the beginning in a separate completed job. Partial third-clip output is not a recognition result.",
+  "jobs": [
+    951159,
+    951202
+  ],
+  "recognitionChanges": false,
+  "scopeCorrection": {
+    "date": "2026-12-01",
+    "document": "../pulldown-data-scope.md",
+    "note": "Mixkit 100549 cannot supply positive pulldown references; expected=2 was historical and is withdrawn."
+  }
+}

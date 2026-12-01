@@ -1,5 +1,7 @@
 # Calibration and repetition-count repair
 
+**Data-scope correction (2026-12-01): the historical eighteen-file totals below mix pulldown-labelled clips and squats. They are not pulldown accuracy. Mixkit 100549 is now quarantined as unconfirmed/row-like motion; Adelaide references require shot-specific reannotation. These historical pooled denominators are superseded for pulldown claims; see [the scope audit](pulldown-data-scope.md). Raw application records remain unchanged.**
+
 This report preserves the earlier 71c4bfd repair and its six-source check. The subsequent [recorded-pose recovery](recording-recovery.md) improved the same development cohort to 22/36 and adds a separate four-source comparison; the earlier six sources were not rerun in that follow-up.
 
 The fixed eighteen-clip development cohort changed from **18 of 36** matched formal reference repetitions to **20 of 36**, with **16 missed** and **0 unmatched confirmed events** after the repair. All previously matched reference windows were retained. The six additional source-held-out recordings changed from **2 of 10** to **2 of 10**, with **0 unmatched confirmed events** in the candidate. These are provisional source-window matches, not population accuracy or proof that all calibration failures are resolved.

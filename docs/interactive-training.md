@@ -1,5 +1,7 @@
 # Interactive training experience
 
+**Data-scope correction (2026-12-01): the historical eighteen-file totals below mix pulldown-labelled clips and squats. They are not pulldown accuracy. Mixkit 100549 is now quarantined as unconfirmed/row-like motion; Adelaide references require shot-specific reannotation. These historical pooled denominators are superseded for pulldown claims; see [the scope audit](pulldown-data-scope.md). Raw application records remain unchanged.**
+
 FitPal now connects a chosen training goal to live evidence, an inspectable set review, one next-set focus, bounded rewards and saved progress. This layer consumes the existing perception outputs; it does not replace the calibrated counters or claim a newly trained pose model.
 
 The [contribution scope](contribution-scope.md) distinguishes existing recognition and interface foundations from the added training workflow. The [failure analysis](recognition-failure-analysis.md) separates demonstrated software faults, observed difficult scenes and remedies that still require evaluation.

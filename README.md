@@ -8,9 +8,11 @@ FitPal tracks a workout on a laptop webcam. Its default coaching mode shows the 
 
 The [interactive training experience](docs/interactive-training.md) adds personal goals, live motion metrics, source-linked repetition review, experimental bilateral timing, explanations of the existing EXP rules and compact history trends. Its calculations and interface have separate reproducible checks; bilateral observations remain descriptive and do not earn rewards.
 
-[Mobile analysis access](docs/mobile-analysis.md) shows the direct chart entry, readable video attribution and why calibration or view limits can leave values unavailable. The counting progression 18/36 → 20/36 → 22/36 → 25/36 describes successive recorded checks during this development stage, not a measured comparison with the pre-handoff project.
+[Mobile analysis access](docs/mobile-analysis.md) shows the direct chart entry, readable video attribution and why calibration or view limits can leave values unavailable. The earlier pooled counting progression mixed pulldown-labelled and squat clips and is not a pulldown accuracy result. The [data-scope correction](docs/pulldown-data-scope.md) quarantines an uncertain exercise label and requires fresh references for edited footage before positive pulldown scoring.
 
 [Training follow-through](docs/training-follow-through.md) lets a user open the specific repetition discussed by the coach, record the next set's load without rewriting earlier sets, and see why two sets cannot be compared. It extends interaction and evidence interpretation without changing recognition or rewards.
+
+[Progress and evidence](docs/interactive-training-progress.md) traces the extension from its first commit and distinguishes working features, measured video repairs and unproven participant benefit. The [current video demonstration](docs/current-video-demonstration.md) shows successful playback, a remaining counting gap and a quarantined input that cannot establish a pulldown failure.
 
 | | |
 |---|---|
@@ -117,7 +119,7 @@ Video is processed on device. The optional language model receives permitted obs
 
 ## Evaluation
 
-The latest [recognition continuity repair](docs/recognition-continuity.md) changes the fixed eighteen-file development cohort from 22/36 to 25/36, with 11 misses, 0 unmatched confirmations and no lost old windows. Seven previously unused files change from 0/7 to 0/7; their seven references comprise two pulldowns and five visible body cycles in cropped squat recordings, not verified full-squat quality. Seven additional historical shorts have no formal-reference denominator. Four previous positive/short controls are rechecked in the candidate at 12/12 against their earlier 12/12; these are separate historical regression checks. The earlier six-source 2/10 result remains historical. [Failure categories and remedies](docs/recognition-failure-analysis.md) distinguish demonstrated software faults from unresolved scene causes. General recognition reliability remains unresolved; these provisional matches do not establish the gates below.
+The [recognition continuity report](docs/recognition-continuity.md) preserves historical application runs and bounded repairs. Its former 25/36 headline is a mixed-exercise, provisional-reference result, not a valid pulldown accuracy figure. The [motion-scope audit](docs/pulldown-data-scope.md) withdraws the Mixkit pulldown-miss claim and requires shot-specific reannotation of edited material. Historical failures and rejected alternatives remain visible; no improved aggregate percentage is claimed by removing questionable inputs. General recognition reliability and independent human reference validation remain unresolved.
 
 **Technical gates** — the system does not advance to the user study until these pass:
 

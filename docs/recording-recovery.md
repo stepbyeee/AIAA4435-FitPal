@@ -1,5 +1,7 @@
 # Recorded-pose recovery and source-held-out check
 
+**Data-scope correction (2026-12-01): the historical eighteen-file totals below mix pulldown-labelled clips and squats. They are not pulldown accuracy. Mixkit 100549 is now quarantined as unconfirmed/row-like motion; Adelaide references require shot-specific reannotation. These historical pooled denominators are superseded for pulldown claims; see [the scope audit](pulldown-data-scope.md). Raw application records remain unchanged.**
+
 This follow-up recovers an actual missed repetition in Future Fitness. The previous application confirmed one of its two formal reference movements; the candidate confirms both. It does not add a chart, change rewards, interpolate missing joints, or lower counting thresholds. The fixed eighteen-clip cohort changed from 20/36 to 22/36 matched formal reference repetitions, with 14 missed and zero unmatched confirmations. No previously matched window was lost; calibration completion remained at nine clips. Four new source groups matched 12/12 in both versions, so that check establishes no additional recognition gain.
 
 ## What changed
