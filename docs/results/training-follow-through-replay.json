@@ -1,0 +1,25 @@
+{
+  "browser": "151.0.7922.34",
+  "cpuOnly": true,
+  "scenario": "lat-pulldown",
+  "replaySource": "bundled",
+  "analysisMode": "source-15hz",
+  "reports": [
+    {
+      "exercise": "lat-pulldown",
+      "attempts": 4,
+      "metrics": {
+        "measuredReps": 4,
+        "medianDurationMs": 3399.999999999998,
+        "medianReturnMs": 2700,
+        "returnVariation": 0.06172839506172817,
+        "medianRange": 0.9876118725701386,
+        "pairedReps": 3,
+        "medianLagMs": -39,
+        "coverage": 0.9748603351955307,
+        "view": null
+      }
+    }
+  ],
+  "errors": []
+}

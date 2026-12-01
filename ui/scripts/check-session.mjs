@@ -15,6 +15,7 @@ const origin = new URL(process.env.FITPAL_URL ?? 'http://127.0.0.1:5190').origin
 const output = values.artifacts && resolve(values.artifacts)
 if (output) await mkdir(output, { recursive: true })
 const args = ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required']
+if (process.env.FITPAL_CPU_ONLY === '1') args.push('--disable-webgl', '--disable-gpu')
 if (values.camera) args.push('--use-file-for-fake-video-capture=' + resolve(values.camera))
 const browser = await chromium.launch({ executablePath: process.env.FITPAL_CHROME, args })
 const results = []
@@ -25,9 +26,19 @@ async function run(name, scenario) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 820 }, acceptDownloads: true, reducedMotion: 'reduce' })
   if (values.fixtures) {
     for (const file of ['pulldown.webm','pulldown-mistakes.webm']) {
-      await context.route(origin + '/demo/' + file, route => route.fulfill({
-        path:resolve('public/demo',file),contentType:'video/webm',
-      }))
+      const bytes = await readFile(resolve('public/demo', file))
+      await context.route(origin + '/demo/' + file, route => {
+        // Recorded analysis seeks through the file. A full 200 response for every
+        // range request can make WebM repeatedly decode its first frame.
+        const range = /^bytes=(\d+)-(\d*)$/.exec(route.request().headers().range ?? '')
+        if (!range) return route.fulfill({ contentType: 'video/webm', body: bytes,
+          headers: { 'Accept-Ranges': 'bytes' } })
+        const start = Number(range[1]), end = Math.min(bytes.length - 1, range[2] ? Number(range[2]) : bytes.length - 1)
+        if (start > end || start >= bytes.length) return route.fulfill({ status: 416,
+          headers: { 'Content-Range': `bytes */${bytes.length}` }, body: '' })
+        return route.fulfill({ status: 206, contentType: 'video/webm', body: bytes.subarray(start, end + 1),
+          headers: { 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${start}-${end}/${bytes.length}` } })
+      })
     }
   }
   const page = await context.newPage()
@@ -76,6 +87,23 @@ try {
       assert.equal(await page.getByLabel(/可用的身体侧/).count(),0)
       await button(page,'画中分析').click()
       await expectVisible(page.locator('.camera-stats .telemetry-chart'))
+      await expectVisible(button(page,'查看过程曲线 ↓'),5000)
+      assert.equal(await page.locator('.clip-credit').innerText(),'视频来源：Health TV')
+      assert.equal(await page.locator('.clip-credit').getAttribute('href'),'/showcase/CREDITS.txt')
+      const credit = await page.request.get(origin + '/showcase/CREDITS.txt')
+      const attribution = await credit.text()
+      assert(credit.ok() && attribution.includes('헬스티비 (Health TV)') && attribution.includes('Creative Commons Attribution 3.0'))
+      await button(page,'查看过程曲线 ↓').click()
+      assert.equal(await page.locator('#session-trends').evaluate(el=>el===document.activeElement),true)
+      const placement = await page.evaluate(() => {
+        const charts=document.querySelector('#session-trends').getBoundingClientRect()
+        const framing=document.querySelector('.framing').getBoundingClientRect()
+        return {top:charts.top,bottom:charts.bottom,framing:framing.top}
+      })
+      assert(placement.top>=0 && placement.top<100)
+      assert(placement.bottom<=placement.framing)
+      await screenshot(page,'pulldown-mobile-curves.png')
+      await page.locator('.session-head').scrollIntoViewIfNeeded()
       await page.waitForFunction(() => document.querySelector('.arm-trail[data-side="right"]'))
       assert.equal(await page.getByText('已排除',{exact:true}).count(),0)
       const observed = await page.evaluate(async () => {
@@ -91,8 +119,26 @@ try {
       assert(observed.right>0)
       assert(observed.width<=390)
       await screenshot(page,'pulldown-mobile-overlay.png')
+      await page.setViewportSize({width:768,height:1024})
+      assert(await button(page,'查看过程曲线 ↓').isVisible())
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+      await page.setViewportSize({width:844,height:390})
+      await button(page,'查看过程曲线 ↓').click()
+      assert.equal(await page.locator('#session-trends').evaluate(el=>el===document.activeElement),true)
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+      await page.locator('.session-head').scrollIntoViewIfNeeded()
+      await button(page,'分析').click()
+      assert(await page.locator('#session-trends').isVisible())
+      assert.equal(await page.locator('.camera-stats').count(),0)
+      await button(page,'画中分析').click()
+      await page.setViewportSize({width:1440,height:1000})
+      assert.equal(await button(page,'查看过程曲线 ↓').isVisible(),false)
+      assert.equal(await page.locator('#session-trends').isVisible(),false)
+      assert(await page.locator('.camera-stats .live-trends').isVisible())
+      await screenshot(page,'pulldown-desktop-analysis.png')
       await button(page,'训练').click()
       assert.equal(await page.locator('.camera-stats').count(),0)
+      assert.equal(await page.locator('#session-trends').count(),0)
     })
     await run('pulldown', async page => {
       await openUrl(page, 'video=pulldown')
@@ -242,7 +288,7 @@ try {
       await button(page,'开始第 1 轮').click()
       const params = new URL(page.url()).searchParams
       assert.equal(params.get('growth'),'hidden')
-      await expectVisible(page.getByRole('heading',{name:'本轮体验'}), 65000)
+      await expectVisible(page.getByRole('heading',{name:'本轮体验'}), 600000)
       assert.equal(await page.getByText(/^\+\d+ EXP$/).count(),0)
       for (const select of await page.locator('.pilot-survey select').all()) await select.selectOption('5')
       const exported = page.waitForEvent('download')
@@ -263,10 +309,10 @@ try {
         await openUrl(page, 'video=pulldown&study=' + condition)
         const survey = page.getByRole('heading', {name:'本轮体验'})
         if (condition.startsWith('rep')) {
-          await expectVisible(page.locator('.trial-cue'))
+          await expectVisible(page.locator('.trial-cue'), 600000)
           assert.equal(await page.locator('.trial-cue .joint-target').count(),condition.endsWith('card') ? 1 : 0)
         }
-        await expectVisible(survey)
+        await expectVisible(survey, 600000)
         assert.equal(await page.locator('.joint-target').count(), condition === 'set-card' ? 1 : 0)
         assert.equal(await button(page,'导出本轮记录').isDisabled(), true)
         for (const select of await page.locator('.pilot-survey select').all()) await select.selectOption('4')

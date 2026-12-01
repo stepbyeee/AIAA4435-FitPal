@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-01",
+  "applicationCommit": "6c448a243a9e73aad1d5f5c97e0f67ff041095a4",
+  "environment": "Allocated HPC compute nodes",
+  "reviewScope": "Existing interactive-training branch and connected recognition/recording/reward/history paths; this final update is documentation and evidence only",
+  "confirmedBlockingApplicationFindings": 0,
+  "materialReportingFinding": "Mixed-exercise totals and uncertain/cut-containing positive reference inputs cannot support pulldown accuracy; corrected in pulldown-data-scope.md",
+  "unitAndBuild": {
+    "job": 951320,
+    "testFilesPassed": 33,
+    "testsPassed": 219,
+    "productionBuildPassed": true
+  },
+  "browser": {
+    "job": 951341,
+    "passed": [
+      "overlay-side",
+      "exit-demo",
+      "manual-history",
+      "privacy",
+      "label-back",
+      "camera-denied",
+      "pilot-summary"
+    ],
+    "threeSetFlowPassed": true,
+    "targets": [
+      10,
+      8,
+      6
+    ],
+    "loadsKg": [
+      35,
+      30,
+      null
+    ]
+  },
+  "recordingProbes": {
+    "ordinaryPassed": true,
+    "chunkedPassed": true,
+    "chunkedInitialDuration": "Infinity",
+    "terminalResult": "insufficient calibration for short input",
+    "job": 951450
+  },
+  "packagedTransport": {
+    "job": 951450,
+    "passed": [
+      "full",
+      "bounded",
+      "open-ended",
+      "suffix",
+      "invalid",
+      "HEAD"
+    ]
+  },
+  "screening": {
+    "job": 951412,
+    "files": 28,
+    "sampledFramesPerFile": 18,
+    "motionSupported": 26,
+    "unconfirmed": 2,
+    "notIndependentCountTruth": true
+  },
+  "identityCheck": {
+    "job": 951584,
+    "inputFilesMatched": 28,
+    "motionSupported": 26,
+    "unconfirmed": 2,
+    "applicationSourceFilesMatched": 125,
+    "checks": [
+      {
+        "id": "development-0",
+        "sha256Matched": true
+      },
+      {
+        "id": "development-1",
+        "sha256Matched": true
+      },
+      {
+        "id": "development-2",
+        "sha256Matched": true
+      },
+      {
+        "id": "development-3",
+        "sha256Matched": true
+      },
+      {
+        "id": "development-4",
+        "sha256Matched": true
+      },
+      {
+        "id": "development-5",
+        "sha256Matched": true
+      },
+      {
+        "id": "development-6",
+        "sha256Matched": true
+      },
+      {
+        "id": "development-7",
+        "sha256Matched": true
+      },
+      {
+        "id": "development-8",
+        "sha256Matched": true
+      },
+      {
+        "id": "development-12",
+        "sha256Matched": true
+      },
+      {
+        "id": "development-13",
+        "sha256Matched": true
+      },
+      {
+        "id": "development-16",
+        "sha256Matched": true
+      },
+      {
+        "id": "holdout-0",
+        "sha256Matched": true
+      },
+      {
+        "id": "holdout-1",
+        "sha256Matched": true
+      },
+      {
+        "id": "retry-0",
+        "sha256Matched": true
+      },
+      {
+        "id": "retry-1",
+        "sha256Matched": true
+      },
+      {
+        "id": "additional-0",
+        "sha256Matched": true
+      },
+      {
+        "id": "additional-1",
+        "sha256Matched": true
+      },
+      {
+        "id": "additional-3",
+        "sha256Matched": true
+      },
+      {
+        "id": "additional-4",
+        "sha256Matched": true
+      },
+      {
+        "id": "additional-5",
+        "sha256Matched": true
+      },
+      {
+        "id": "additional-6",
+        "sha256Matched": true
+      },
+      {
+        "id": "additional-7",
+        "sha256Matched": true
+      },
+      {
+        "id": "additional-8",
+        "sha256Matched": true
+      },
+      {
+        "id": "additional-10",
+        "sha256Matched": true
+      },
+      {
+        "id": "additional-11",
+        "sha256Matched": true
+      },
+      {
+        "id": "additional-12",
+        "sha256Matched": true
+      },
+      {
+        "id": "additional-13",
+        "sha256Matched": true
+      }
+    ],
+    "notAccuracyEvaluation": true
+  },
+  "localGuideCheck": {
+    "job": 951584,
+    "sections": 24,
+    "images": 44,
+    "videosPlayable": [
+      {
+        "time": 1.007825,
+        "width": 1280,
+        "error": null
+      },
+      {
+        "time": 1.013098,
+        "width": 1280,
+        "error": null
+      },
+      {
+        "time": 1.008214,
+        "width": 1280,
+        "error": null
+      }
+    ],
+    "desktopOverflow": false,
+    "mobileOverflow": false
+  },
+  "knownLimits": [
+    "No new aggregate recognition accuracy",
+    "No independent human adjudication of exact reference windows",
+    "Edited material requires continuous-shot reference annotation",
+    "Pexels three provisional formal windows remain unmatched",
+    "No demonstrated participant benefit or universal live-device performance"
+  ]
+}

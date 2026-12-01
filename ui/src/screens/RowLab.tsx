@@ -71,6 +71,6 @@ export function RowLab({ onExit }: { onExit: () => void }) {
       </div>
       <p className="row-lab-note">画面仅在当前设备分析。本页的计数供试用，结束后不写入训练历史或 EXP。</p>
     </>}
-    {(source?.kind === 'demo' || !source) && <p className="row-lab-credit">示范来源 · 헬스티비 Health TV／Team GO4IT，第 47 集，CC BY 3.0，节选并静音。 <a href="/showcase/CREDITS.txt" target="_blank" rel="noreferrer">完整署名</a></p>}
+    {(source?.kind === 'demo' || !source) && <p className="row-lab-credit">视频来源：Health TV／Team GO4IT。 <a href="/showcase/CREDITS.txt" target="_blank" rel="noreferrer">完整署名与许可</a></p>}
   </main>
 }

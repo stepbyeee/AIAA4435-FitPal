@@ -54,15 +54,18 @@ function featureless(a: Landmark, b: Landmark, raster: Raster | null) {
     rangeAt(raster, a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t) <= 4)
 }
 
-function assignArm(points: Landmark[], grip: Grip, target: Side, span: number): Side | null {
+function assignArm(points: Landmark[], grip: Grip, target: Side, span: number, relative = false): Side | null {
   let best: Side | null = null
   let bestCost = Infinity
   for (const side of sides) {
     const { shoulder, elbow, wrist } = arm(points, side)
     if (![shoulder, elbow, wrist].every(inFrame)) continue
-    const distance = Math.abs(wrist.x - grip.wrist[target]) / span
+    // A camera pan moves the wrist and shoulder together. Compare the grip
+    // relative to its measured shoulder, rather than a stale screen position.
+    const offset = grip.wrist[target] - grip.shoulder[target]
+    const distance = Math.abs(relative ? (wrist.x - shoulder.x) - offset : wrist.x - grip.wrist[target]) / span
     if (distance > 0.32) continue
-    const cost = distance + 0.4 * Math.abs(shoulder.x - grip.shoulder[target]) / span +
+    const cost = distance + (relative ? 0 : 0.4 * Math.abs(shoulder.x - grip.shoulder[target]) / span) +
       0.12 * (1 - Math.min(elbow.visibility, wrist.visibility))
     if (cost < bestCost) {
       best = side
@@ -119,8 +122,23 @@ export function createArmAssociation() {
 
     const selected: Arms<Side | null> = { left: 'left', right: 'right' }
     const span = grip ? Math.abs(grip.wrist.right - grip.wrist.left) : 0
+    let relative = false
     if (grip) for (const side of sides) selected[side] = assignArm(points, grip, side, span)
-
+    // Keep established screen associations and their upper-arm fallback. Only
+    // rescue a translated grip when neither a same-side match nor a full pair
+    // remains. Relative offsets alone must not duplicate or rename a lone arm.
+    if (grip && !sides.some(side => selected[side] === side) && !(selected.left && selected.right)) {
+      const translated: Arms<Side | null> = {
+        left: assignArm(points, grip, 'left', span, true),
+        right: assignArm(points, grip, 'right', span, true),
+      }
+      if ((translated.left || translated.right) && translated.left !== translated.right &&
+          sides.every(side => !translated[side] || translated[side] === side || translated[opposite(side)] === side)) {
+        relative = true
+        selected.left = translated.left
+        selected.right = translated.right
+      }
+    }
     const output = points.slice()
     for (const side of sides) {
       const assigned = selected[side]
@@ -132,9 +150,13 @@ export function createArmAssociation() {
       if (!assigned && grip && upper) {
         const direction = Math.sign(grip.wrist[side] - grip.wrist[opposite(side)])
         const center = (grip.shoulder.left + grip.shoulder.right) / 2
-        upper = (elbow.x - center) * direction > 0.12 * span && Math.abs(shoulder.x - grip.shoulder[side]) < 0.35 * span
+        upper = relative
+          ? (elbow.x - shoulder.x - (center - grip.shoulder[side])) * direction > 0.12 * span
+          : (elbow.x - center) * direction > 0.12 * span && Math.abs(shoulder.x - grip.shoulder[side]) < 0.35 * span
       }
-      const wristInLane = !grip || Math.abs(wrist.x - grip.wrist[side]) <= 0.32 * span
+      const wristInLane = !grip || Math.abs(relative
+        ? (wrist.x - shoulder.x) - (grip.wrist[side] - grip.shoulder[side])
+        : wrist.x - grip.wrist[side]) <= 0.32 * span
       // An image border can split a measured arm. Keep the individual observations:
       // the overlay already requires all three joints inside the picture to draw a trail.
       const overheadCrop = upper && wrist.y < 0 && wrist.visibility >= 0.6

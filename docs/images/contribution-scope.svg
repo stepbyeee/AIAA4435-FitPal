@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="750" viewBox="0 0 760 750" role="img" aria-labelledby="title desc">
+  <title id="title">FitPal 贡献范围</title>
+  <desc id="desc">已有识别和网页作为基础。新增训练计划、过程观察、录像证据、具体建议、下一组和记录内容。漏数修复会修改已有识别，奖励沿用原规则。</desc>
+  <style>text{font-family:Arial,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#202020}.title{font-size:28px;font-weight:700}.label{font-size:22px;font-weight:700}.body{font-size:24px}.small{font-size:18px;fill:#555}.line{fill:none;stroke:#777;stroke-width:2}</style>
+  <rect width="760" height="750" rx="20" fill="#f5f5f3"/>
+  <text x="32" y="49" class="title">你的工作在项目的哪里？</text>
+  <text x="32" y="81" class="small">Contribution Scope · 按功能划分，不代替小组署名约定</text>
+  <rect x="32" y="107" width="696" height="135" rx="14" fill="#e5e5e3"/>
+  <text x="54" y="144" class="label">已有基础 Existing Foundation</text>
+  <text x="54" y="179" class="body">关节识别、校准、计数、角度和轨迹</text>
+  <text x="54" y="213" class="body">原有网页、组后反馈、历史、人物和衣橱</text>
+  <path d="M380 242v31m-7-8 7 8 7-8" class="line"/>
+  <rect x="32" y="278" width="696" height="230" rx="14" fill="#fff" stroke="#7f951e" stroke-width="2"/>
+  <rect x="32" y="278" width="8" height="230" rx="4" fill="#b4d532"/>
+  <text x="54" y="317" class="label">你的主体 Interactive Training · 交互训练</text>
+  <text x="54" y="356" class="body">训练前：设置组数、次数和观察重点</text>
+  <text x="54" y="392" class="body">训练中：补充幅度、上身变化和整次用时</text>
+  <text x="54" y="428" class="body">训练后：对应录像回看、有依据的改进解释</text>
+  <text x="54" y="464" class="body">接着练：实际下一组目标、保存新增记录</text>
+  <rect x="32" y="532" width="696" height="112" rx="14" fill="#e8edee"/>
+  <text x="54" y="569" class="label">已有识别上的修复 Recognition Repair</text>
+  <text x="54" y="604" class="body">修复漏数和校准问题，分类失败并用录像验证</text>
+  <text x="32" y="685" class="small">边界：这里会改已有识别；不能说工作完全没有交集。</text>
+  <text x="32" y="718" class="small">奖励规则沿用原样；上述新增不等于从零开发整个系统。</text>
+</svg>
