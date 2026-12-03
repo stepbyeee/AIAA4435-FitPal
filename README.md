@@ -8,6 +8,8 @@ FitPal tracks a workout on a laptop webcam. Its default coaching mode shows the 
 
 The [interactive training experience](docs/interactive-training.md) adds personal goals, live motion metrics, source-linked repetition review, experimental bilateral timing, explanations of the existing EXP rules and compact history trends. Its calculations and interface have separate reproducible checks; bilateral observations remain descriptive and do not earn rewards.
 
+[Camera-view guidance](docs/camera-view-guidance.md) adds a front/back or side choice before training and between sets. Only side view displays the torso-tilt chart, subject to the existing visibility checks. Counts, recognition and rewards are unchanged.
+
 [Mobile analysis access](docs/mobile-analysis.md) shows the direct chart entry, readable video attribution and why calibration or view limits can leave values unavailable. The earlier pooled counting progression mixed pulldown-labelled and squat clips and is not a pulldown accuracy result. The [data-scope correction](docs/pulldown-data-scope.md) quarantines an uncertain exercise label and requires fresh references for edited footage before positive pulldown scoring.
 
 [Training follow-through](docs/training-follow-through.md) lets a user open the specific repetition discussed by the coach, record the next set's load without rewriting earlier sets, and see why two sets cannot be compared. It extends interaction and evidence interpretation without changing recognition or rewards.

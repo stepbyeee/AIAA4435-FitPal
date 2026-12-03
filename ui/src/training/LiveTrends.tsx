@@ -30,7 +30,7 @@ export function LiveTrends({ active, samples, reps, plan, limb, calibrated }: {
   return <section className="motion-live live-trends" aria-label="训练指标">
     <Trace title="动作幅度" metric="range" samples={samples} active={active} min={0} max={1} unit="%" target={calibrated ? IN_RANGE : undefined}
       unavailable={calibrated ? '未获得个人幅度 · 仅计数时不推测' : '完成个人校准后显示'} />
-    {limb === 'arm' && <Trace title="上身前后倾" metric="tilt" samples={samples} active={active} min={-45} max={45} unit="°" unavailable="需侧面固定机位，肩与髋清晰入镜" />}
+    {limb === 'arm' && plan.cameraView === 'side' && <Trace title="上身前后倾" metric="tilt" samples={samples} active={active} min={-45} max={45} unit="°" unavailable="需侧面固定机位，肩与髋清晰入镜" />}
     <RepTimingChart reps={reps} plan={plan} limb={limb} />
     {plan.loadKg !== null && <p className="motion-note">自填负重 {plan.loadKg} kg</p>}
   </section>

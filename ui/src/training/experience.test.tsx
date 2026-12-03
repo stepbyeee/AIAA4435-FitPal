@@ -8,7 +8,7 @@ import type { RepMetrics } from '../analytics/motion'
 
 it('exposes the complete plan without prescribing a load', () => {
   const html = renderToStaticMarkup(<TrainingSettings plan={DEFAULT_PLAN} onChange={() => {}} />)
-  for (const label of ['计划组数', '每组目标次数', '观察重点', '负重', '左右配合观察']) expect(html).toContain(label)
+  for (const label of ['计划组数', '每组目标次数', '观察重点', '负重', '左右配合观察', '取景角度', '正面／背面', '侧面']) expect(html).toContain(label)
 })
 
 it('shows missing evidence rather than invented set scores', () => {
@@ -26,6 +26,8 @@ it('shows the actual next set and its editable target rather than repeating the 
   expect(html).not.toContain('<details')
   expect(html).not.toContain('计划组数')
   expect(html).toContain('下一组负重')
+  expect(html).toContain('取景角度')
+  expect(html).toContain('正面／背面')
 })
 
 it('requires known matching loads before comparing time, with zero accepted as a recorded load', () => {

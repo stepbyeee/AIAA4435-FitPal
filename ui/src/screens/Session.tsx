@@ -25,7 +25,7 @@ import { createPulldown, type Calibration } from '../perception/pulldown'
 import { useStageVideo } from '../tracking/useStageVideo'
 import { initialSession, reduce } from '../session/session'
 import { createMotionRecorder, type SetMotion } from '../analytics/motion'
-import { DEFAULT_PLAN, focusNames, loadPlan, type TrainingPlan } from '../training/plan'
+import { cameraViewNames, DEFAULT_PLAN, focusNames, loadPlan, type TrainingPlan } from '../training/plan'
 import { settleTraining } from '../training/policy'
 import { MotionReview, TrainingCoach } from '../training/MotionPanels'
 import { LiveTrends } from '../training/LiveTrends'
@@ -419,7 +419,7 @@ export function Session({ exercise, history, gear, useCamera, videoFile, onSaved
               </section>
             )}
             {!calibrating && !preview && <p className="count-side">本组按{selectedSide}计数{calibrationRef.current?.basis === 'upper-arm' && ' · 腕部证据不足，仅记录次数'}</p>}
-            {!trial && !preview && <p className="plan-current">第 {state.setIndex + 1} / {state.totalSets} 组 · 目标 {plan.reps} 次 · {focusNames[plan.focus]}{plan.focus === 'tempo' ? ` · 自选还原 ${plan.returnSeconds} 秒` : ''}{plan.loadKg !== null ? ` · 自填 ${plan.loadKg} kg` : ''}</p>}
+            {!trial && !preview && <p className="plan-current">第 {state.setIndex + 1} / {state.totalSets} 组 · 目标 {plan.reps} 次 · {cameraViewNames[plan.cameraView ?? 'front-back']} · {focusNames[plan.focus]}{plan.focus === 'tempo' ? ` · 自选还原 ${plan.returnSeconds} 秒` : ''}{plan.loadKg !== null ? ` · 自填 ${plan.loadKg} kg` : ''}</p>}
             {trialCue && !calibrating && trial && <div className="trial-cue" role="status">
               {trialCue.text}
               {trialCue.target && calibrationRef.current && <TrialTarget format={trial.format} calibration={calibrationRef.current} exercise={exercise.id} />}
