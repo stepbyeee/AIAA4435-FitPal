@@ -24,6 +24,8 @@ export function readMotion(value: unknown, verified: number): MotionSummary | un
 export function readPlan(value: unknown): TrainingPlan | undefined {
   if (!value || typeof value !== 'object') return
   const clean = normalizePlan(value)
+  // Older saved sets did not record the camera view; keep that absence honest.
+  if (!('cameraView' in value)) delete clean.cameraView
   if (Object.entries(clean).some(([key, val]) => (value as Record<string, unknown>)[key] !== val)) return
   return clean
 }

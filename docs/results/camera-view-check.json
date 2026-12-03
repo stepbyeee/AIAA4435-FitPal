@@ -1,0 +1,23 @@
+{
+  "results": [
+    {
+      "view": "front-back",
+      "liveValue": [],
+      "liveSeconds": 94.835,
+      "formalReps": 2,
+      "reloadedChoice": true,
+      "mobileNoOverflow": true
+    },
+    {
+      "view": "side",
+      "liveValue": [
+        "18°"
+      ],
+      "liveSeconds": 70.135,
+      "formalReps": 2,
+      "reloadedChoice": true,
+      "mobileNoOverflow": true
+    }
+  ],
+  "errors": []
+}
