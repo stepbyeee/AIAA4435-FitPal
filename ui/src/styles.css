@@ -1082,7 +1082,8 @@ button.pill:active {
 .set-review-stage .review-meter { height: 40px; }
 .stage:has(.set-review-stage) { overflow-y: auto; }
 .panel:has(.pilot-survey), .panel-live { overflow-y: auto; }
-.panel-body:has(.pilot-survey), .live-panel { flex: 1 0 auto; }
+.panel-body:has(.pilot-survey) { flex: 1 0 auto; }
+.live-panel { flex: 1 1 0; }
 @media (max-width: 900px) { .stage:has(.set-review-stage) { height: auto; min-height: 320px; } }
 .replay-library { border: 1px solid var(--rule); border-radius: 14px; padding: 11px 18px; }
 .replay-library summary { cursor: pointer; font-size: 15px; }

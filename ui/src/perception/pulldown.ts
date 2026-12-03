@@ -2,9 +2,10 @@ import { IN_RANGE, type FrameState, type Phase, type PoseFrame, type RepResult, 
 import { MAX_REVIEW_REPS, recordAttempt, type RepReviewData, type RepTrace } from './repReview'
 import { createUpperArmTrack } from './pulldownUpperArm'
 import { createPulldownForm, readTrunk } from './pulldownForm'
+import { collectGripAttempt, combineGripCalibration, type GripCycle, type GripReference } from './pulldownGrip'
 import { visibleArm, type ArmSide } from '../tracking/armLandmarks'
 
-export type Calibration = SetSummary['calibration'] & { side: ArmSide }
+export type Calibration = SetSummary['calibration'] & { side: ArmSide; grip?: GripReference }
 
 type Side = Calibration['side']
 type ArmPosition = { angle: number; lift: number; normalizedLift: number }
@@ -13,6 +14,7 @@ type EndpointPair = Pick<Calibration, 'thetaTop' | 'thetaBottom'>
 type Attempt = {
   review?: ReturnType<typeof recordAttempt>
   form?: ReturnType<ReturnType<typeof createPulldownForm>['start']>
+  grip?: ReturnType<typeof collectGripAttempt>
   startedAt: number
   topAngle: number
   bottomAngle: number
@@ -58,8 +60,9 @@ function readArm(frame: PoseFrame, side: Side): ArmSample | null {
   }
 }
 
-function createSideTrack(side: Side, fixed?: Calibration, assessForm = false, confirmedTop?: PoseFrame) {
+function createSideTrack(side: Side, fixed?: Calibration, assessForm = false, confirmedTop?: PoseFrame, assessGrip = false) {
   const endpoints: EndpointPair[] = []
+  const gripCycles: GripCycle[] = []
   const reps: RepResult[] = []
   const traces: RepTrace[] = []
   const recent: ArmSample[] = []
@@ -203,6 +206,7 @@ function createSideTrack(side: Side, fixed?: Calibration, assessForm = false, co
       attempt = {
         review: fixed ? recordAttempt(timestampMs) : undefined,
         form: form?.start(timestampMs),
+        grip: assessGrip && (!fixed || fixed.grip) ? collectGripAttempt(timestampMs) : undefined,
         startedAt: timestampMs,
         topAngle,
         bottomAngle: angle,
@@ -216,6 +220,7 @@ function createSideTrack(side: Side, fixed?: Calibration, assessForm = false, co
       }
       attempt.review?.observe(timestampMs, angle, sample.wrist, true)
       attempt.form?.observe(timestampMs, trunk, q)
+      attempt.grip?.observe(frame, angle)
       phase = 'pull'
       return
     }
@@ -224,7 +229,10 @@ function createSideTrack(side: Side, fixed?: Calibration, assessForm = false, co
     current.lowestHeight = Math.min(current.lowestHeight, normalizedLift)
     current.review?.observe(timestampMs, angle, sample.wrist, !current.turn)
     q = bounded((current.topAngle - angle) / swing, 0, 1)
-    if (!current.turn) current.form?.observe(timestampMs, trunk, q)
+    if (!current.turn) {
+      current.form?.observe(timestampMs, trunk, q)
+      current.grip?.observe(frame, angle)
+    }
     if (current.turn) {
       if (angle < current.turn.highestAngle - departure) {
         // A second descent before returning to the top cannot complete the prior cycle.
@@ -280,11 +288,14 @@ function createSideTrack(side: Side, fixed?: Calibration, assessForm = false, co
     if (excursion >= minimumPull && durationMs >= MIN_REP_MS && current.descentFrames >= 2 && returned) {
       if (fixed) {
         const trunkForm = current.interrupted ? null : current.form?.finish()
+        const gripForm = !current.interrupted && fixed.grip
+          ? current.grip?.finish(fixed.grip, fixed.thetaTop, swing, current.bottomAngle) : undefined
         reps.push({
           status: current.interrupted ? 'cannot_verify' : 'verified',
           qMax: bounded(excursion / swing, 0, 1),
           durationMs,
           ...(trunkForm ? { trunkForm } : {}),
+          ...(gripForm ? { gripForm } : {}),
         })
         if (current.review) {
           traces.push(current.review.finish(reps.length - 1, !current.interrupted))
@@ -293,6 +304,7 @@ function createSideTrack(side: Side, fixed?: Calibration, assessForm = false, co
         if (!current.interrupted) verified++
       } else if (!current.interrupted && endpoints.length < CALIBRATION_CYCLES) {
         endpoints.push({ thetaTop: current.topAngle, thetaBottom: current.bottomAngle })
+        if (current.grip) gripCycles.push(current.grip.calibrate(current.topAngle, current.bottomAngle))
       }
     }
 
@@ -320,15 +332,18 @@ function createSideTrack(side: Side, fixed?: Calibration, assessForm = false, co
       if (endpoints.length !== CALIBRATION_CYCLES) return null
       const thetaTop = median(endpoints.map((cycle) => cycle.thetaTop))
       const thetaBottom = median(endpoints.map((cycle) => cycle.thetaBottom))
-      return thetaTop - thetaBottom >= MIN_CALIBRATION_SWING ? { side, thetaTop, thetaBottom } : null
+      const grip = combineGripCalibration(gripCycles)
+      return thetaTop - thetaBottom >= MIN_CALIBRATION_SWING ? { side, thetaTop, thetaBottom, ...(grip ? { grip } : {}) } : null
     },
   }
 }
 
-export function createPulldown(calibration?: Calibration, options: { assessForm?: boolean; confirmedTop?: PoseFrame } = {}) {
+export function createPulldown(calibration?: Calibration, options: { assessForm?: boolean; assessGrip?: boolean; confirmedTop?: PoseFrame } = {}) {
   const fixed = calibration && { ...calibration }
   const assessesTrunkForm = Boolean(fixed && fixed.basis !== 'upper-arm' && options.assessForm)
-  const tracks = fixed ? [createSideTrack(fixed.side, fixed, assessesTrunkForm, options.confirmedTop)] : [createSideTrack('left'), createSideTrack('right')]
+  const assessesGripForm = Boolean(fixed && options.assessGrip)
+  const tracks = fixed ? [createSideTrack(fixed.side, fixed, assessesTrunkForm, options.confirmedTop, assessesGripForm)]
+    : [createSideTrack('left', undefined, false, undefined, options.assessGrip), createSideTrack('right', undefined, false, undefined, options.assessGrip)]
   const upperTracks = fixed
     ? (fixed.basis === 'upper-arm' ? [createUpperArmTrack(fixed.side, fixed)] : [])
     : [createUpperArmTrack('left'), createUpperArmTrack('right')]
@@ -353,7 +368,7 @@ export function createPulldown(calibration?: Calibration, options: { assessForm?
       } else if (calibrated) {
         active.update(readArm(frame, active.side), frame.timestampMs, frame)
       } else {
-        for (const track of tracks) track.update(readArm(frame, track.side), frame.timestampMs)
+        for (const track of tracks) track.update(readArm(frame, track.side), frame.timestampMs, frame)
         const other = tracks.find((track) => track !== active)!
         // Preserve each arm's own history. The visible leader supplies calibration progress.
         if (other.count > active.count || (other.count === active.count && other.confidence > active.confidence)) active = other
@@ -404,10 +419,14 @@ export function createPulldown(calibration?: Calibration, options: { assessForm?
       const short = reps.flatMap((rep, i) => rep.status === 'verified' && rep.qMax !== null && rep.qMax < IN_RANGE ? [i] : [])
       const unseen = reps.flatMap((rep, i) => rep.status === 'cannot_verify' ? [i] : [])
       const swing = reps.flatMap((rep, i) => rep.trunkForm?.status === 'swing' ? [i] : [])
+      const gripHigh = reps.flatMap((rep, i) => rep.gripForm?.depth?.status === 'short' ? [i] : [])
+      const shrugged = reps.flatMap((rep, i) => rep.gripForm?.shrug?.status === 'raised' ? [i] : [])
       const issues: SetSummary['issues'] = []
       if (short.length) issues.push({ id: 'short_range', repIndexes: short })
       if (unseen.length || sustainedVisibilityLoss) issues.push({ id: 'out_of_view', repIndexes: unseen })
       if (swing.length >= 2) issues.push({ id: 'trunk_swing', repIndexes: swing })
+      if (gripHigh.length) issues.push({ id: 'grip_above_shoulder', repIndexes: gripHigh })
+      if (shrugged.length) issues.push({ id: 'shoulder_shrug', repIndexes: shrugged })
       return {
         exerciseId: 'lat-pulldown',
         calibration: {
@@ -418,6 +437,7 @@ export function createPulldown(calibration?: Calibration, options: { assessForm?
         reps,
         coverage: frameCount ? visibleCount / frameCount : 0,
         ...(assessesTrunkForm ? { assessesTrunkForm } : {}),
+        ...(assessesGripForm ? { assessesGripForm } : {}),
         issues,
       }
     },

@@ -66,3 +66,38 @@ describe('optional on-device cue wording', () => {
     expect(fetcher).not.toHaveBeenCalled()
   })
 })
+
+const supported = (issue: 'shoulder_shrug' | 'grip_above_shoulder'): SetSummary => {
+  const joint = { x:.5,y:.5,visibility:1 }
+  const gripForm: SetSummary['reps'][number]['gripForm'] = issue === 'shoulder_shrug'
+    ? {shrug:{status:'raised',atMs:200,side:'left',rise:.13,ear:joint,shoulder:joint,hip:joint}}
+    : {depth:{status:'short',atMs:880,gap:.2,targetY:.4,wrists:[joint,joint]}}
+  return {...summary,reps:[
+    {status:'verified',qMax:1,durationMs:1500},{status:'verified',qMax:1,durationMs:1500,gripForm},
+  ],issues:[{id:issue,repIndexes:[1]}]}
+}
+
+describe('front-form cues', () => {
+  it.each(['shoulder_shrug','grip_above_shoulder'] as const)('builds and validates an evidence-only Qwen request for %s',async issue=>{
+    const interpreted=supported(issue)
+    const result=settle(interpreted,null)
+    expect(result.cue?.issueId).toBe(issue)
+    const received = await explainLocalCue(interpreted,result,async (_url, init)=>{
+      const body=JSON.parse(String(init?.body))
+      const {observation,action}=body.response_format.json_schema.schema.properties
+      expect(observation.enum.every((o:string)=>o.includes('第 2 下'))).toBe(true)
+      expect(String(init?.body)).not.toMatch(/gripForm|targetY|landmarks|atMs|visibility|qMax/)
+      return Response.json({choices:[{message:{content:JSON.stringify({observation:observation.enum[0],action:action.enum[1]})}}]})
+    })
+    expect(received).toMatch(issue==='shoulder_shrug' ? /第 2 下.*肩膀.*下一组/ : /第 2 下.*握杆.*下一组/)
+  })
+
+  it('does not ask the LLM to validate an issue without observed evidence',async ()=>{
+    const m = supported('shoulder_shrug')
+    const result=settle(m,null)
+    const fetcher = vi.fn()
+    const unverified = {...m,reps:m.reps.map(rep=>({...rep,status:'cannot_verify' as const}))}
+    expect(await explainLocalCue(unverified,result,fetcher)).toBeNull()
+    expect(fetcher).not.toHaveBeenCalled()
+  })
+})

@@ -34,12 +34,14 @@ export function reduce(state: SessionState, event: SessionEvent): SessionState {
       if (state.stage !== 'set') return state
       const results = [...state.results, event.result]
       const issue = event.result.cue?.issueId
+      // These form cues are per set. Cross-set comparability is not assumed.
+      const setOnly = issue === 'trunk_swing' || issue === 'shoulder_shrug' || issue === 'grip_above_shoulder'
       return {
         ...state,
         results,
         lastIssueId: state.lastIssueId && event.result.exp.fixedBonus === 0
           ? state.lastIssueId
-          : issue === 'trunk_swing' ? null : issue ?? null,
+          : setOnly ? null : issue ?? null,
         stage: results.length >= state.totalSets ? 'done' : 'rest',
       }
     }

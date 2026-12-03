@@ -13,16 +13,35 @@ function wording(summary: SetSummary, issue: string | undefined) {
   const squat = summary.exerciseId === 'squat'
   if (issue === 'out_of_view') {
     const unseen = summary.reps.filter(rep => rep.status === 'cannot_verify').length
-    if (!unseen && (summary.reps.some(rep => rep.status === 'verified') || summary.coverage >= 0.9)) return null
+    const sustained = summary.issues.some(i=>i.id === 'out_of_view')
+    if (!unseen && !sustained && (summary.reps.some(rep => rep.status === 'verified') || summary.coverage >= 0.9)) return null
     const observation = unseen ? [
       `这组有 ${unseen} 下没看清，幅度无法确认。`,
       `镜头中断了 ${unseen} 下的动作记录。`,
-    ] : ['这组的画面不足以确认完整动作。', '这组没能看清一次完整动作。']
+    ] : sustained ? ['这组有一段画面没看清。'] : ['这组的画面不足以确认完整动作。', '这组没能看清一次完整动作。']
     const joints = squat ? '髋、膝和脚踝' : '肩、肘和手腕'
     return { observation, action: [
       `下一组调整取景，让同一侧的${joints}全程入镜。`,
       `下一组先检查${joints}在起点和底部都能看清。`,
     ] }
+  }
+  if (!squat && (issue === 'shoulder_shrug' || issue === 'grip_above_shoulder' || issue === 'trunk_swing')) {
+    // Only supported, verified per-rep evidence reaches the language model.
+    const hits = summary.reps.flatMap((rep, index) => rep.status === 'verified' &&
+      (issue === 'shoulder_shrug' ? rep.gripForm?.shrug?.status === 'raised'
+        : issue === 'grip_above_shoulder' ? rep.gripForm?.depth?.status === 'short'
+        : rep.trunkForm?.status === 'swing') ? [index+1] : [])
+    if (!hits.length) return null
+    const affected = hits.length <= 4 ? `第 ${hits.join('、')} 下` : `这组有 ${hits.length} 下`
+    const observation = issue === 'shoulder_shrug' ? ['肩膀在下拉时往上抬了。','肩膀在下拉时靠近了耳朵。']
+      : issue === 'grip_above_shoulder' ? ['最低点的握杆位置仍高于目标肩线。','握杆处在最低点也没有到目标肩线。']
+      : ['开始下拉时上身明显后摆。','起拉时，上身向后摆了。']
+    const action = issue === 'shoulder_shrug'
+      ? ['下一组下拉时，试着让肩膀远离耳朵。','下一组往下拉时，留意别把肩膀往耳朵方向抬。']
+      : issue === 'grip_above_shoulder'
+        ? ['下一组试着把握杆处拉到肩线附近。','下一组可以对照回放的肩线，检查握杆处在最低点的位置。']
+        : ['下一组先让上身保持稳定，再开始下拉。','下一组启动下拉时，留意保持上身稳定。']
+    return { observation: observation.map(text=>`${affected}，${text}`), action }
   }
   if (issue !== 'short_range') return null
   const short = summary.reps.flatMap((rep, index) => rep.status === 'verified' && rep.qMax !== null && rep.qMax < IN_RANGE ? [{ index, depth: rep.qMax }] : [])
@@ -53,7 +72,7 @@ export async function explainLocalCue(summary: SetSummary, result: SetResult, fe
       body: JSON.stringify({
         model: 'fitpal-qwen', temperature: 0, max_tokens: 150, stream: false,
         messages: [
-          { role: 'system', content: '你在写一条组后训练提示。从候选中各选一句原文组成自然的中文提示。只有一下问题时优先用具体动作，多下问题时优先概括全组。用 JSON 返回 observation 与 action。' },
+          { role: 'system', content: '你是 FitPal 组后教练。下面的候选来自实际测量。从候选中各选一句原文，给出一个观察和一个下一组能执行的提示。用 JSON 返回 observation 与 action。' },
           { role: 'user', content: JSON.stringify(words) },
         ],
         response_format: { type: 'json_schema', json_schema: { name: 'set_explanation', strict: true, schema: {

@@ -1,0 +1,25 @@
+{
+  "purpose": "Out-of-scope controls only. Existing human annotation windows are not positive form labels.",
+  "clips": [
+    {
+      "id": "side-profile-control",
+      "sourceId": "your-move-side-profile",
+      "path": "../../ui/public/demo/pulldown.webm",
+      "calibrationEndSec": 11.0,
+      "reps": [
+        { "startSec": 11.0, "bottomSec": 12.72, "endSec": 14.70, "grip": "unassessable", "shrug": "unassessable" },
+        { "startSec": 14.70, "bottomSec": 16.32, "endSec": 18.27, "grip": "unassessable", "shrug": "unassessable" }
+      ]
+    },
+    {
+      "id": "rear-hips-out-of-frame-control",
+      "sourceId": "lifetime-neutral-grip-rear-view",
+      "path": "../../ui/.benchmark-assets/pulldown-r3-unseen/lifetime-neutral-grip.mp4",
+      "calibrationEndSec": 9.98,
+      "reps": [
+        { "startSec": 9.98, "bottomSec": 11.94, "endSec": 13.48, "grip": "unassessable", "shrug": "unassessable" },
+        { "startSec": 13.48, "bottomSec": 15.18, "endSec": 16.73, "grip": "unassessable", "shrug": "unassessable" }
+      ]
+    }
+  ]
+}

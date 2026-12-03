@@ -63,6 +63,11 @@ export type TrunkForm = {
   view: { side: 'left' | 'right'; direction: 1 | -1; hipX: number; hipY: number; scale: number }
 }
 
+export type GripForm = {
+  depth?: { status: 'short' | 'met'; gap: number; atMs: number; targetY: number; wrists: [Landmark, Landmark] }
+  shrug?: { status: 'raised' | 'steady'; atMs: number; side: 'left' | 'right'; rise: number; ear: Landmark; shoulder: Landmark; hip: Landmark }
+}
+
 export type RepResult = {
   status: 'verified' | 'cannot_verify'
   /** Null for a counted upper-arm cycle when wrist visibility prevented measuring elbow range. */
@@ -70,6 +75,7 @@ export type RepResult = {
   durationMs: number
   /** Present only when the side view supported a form assessment. */
   trunkForm?: TrunkForm
+  gripForm?: GripForm
 }
 
 export type SetSummary = {
@@ -80,6 +86,7 @@ export type SetSummary = {
   coverage: number
   /** The form detector was enabled. An assessed rep carries its own evidence. */
   assessesTrunkForm?: boolean
+  assessesGripForm?: boolean
   issues: { id: string; repIndexes: number[] }[]
 }
 

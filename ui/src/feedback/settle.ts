@@ -10,6 +10,8 @@ export function settle(summary: SetSummary, lastIssueId: string | null): SetResu
   const outOfView = summary.issues.find((issue) => issue.id === 'out_of_view')
   const trunkSwing = summary.issues.find((issue) => issue.id === 'trunk_swing')
   const shortRange = summary.issues.find((issue) => issue.id === 'short_range')
+  const newForm = summary.issues.filter(issue => ['shoulder_shrug', 'grip_above_shoulder'].includes(issue.id))
+    .sort((a,b) => b.repIndexes.length-a.repIndexes.length || Number(b.id === 'shoulder_shrug')-Number(a.id === 'shoulder_shrug'))[0]
 
   const squat = summary.exerciseId === 'squat'
   let cue: SetResult['cue'] = null
@@ -22,6 +24,12 @@ export function settle(summary: SetSummary, lastIssueId: string | null): SetResu
     const numbers = trunkSwing.repIndexes.map(index => index + 1)
     const affected = numbers.length <= 4 ? `第 ${numbers.join('、')} 下` : `有 ${numbers.length} 下`
     cue = { issueId: 'trunk_swing', text: `${affected}起拉时上身明显向后摆。下一组试着保持上身稳定，再启动下拉。` }
+  } else if (newForm) {
+    const indexes = newForm.repIndexes.map(index => index+1)
+    const affected = indexes.length <= 4 ? `第 ${indexes.join('、')} 下` : `有 ${indexes.length} 下`
+    cue = { issueId: newForm.id, text: affected + (newForm.id === 'shoulder_shrug'
+      ? '，肩膀在下拉时往上抬了。下一组下拉时，试着让肩膀远离耳朵。'
+      : '，握杆处在最低点仍高于目标肩线。下一组试着把握杆处拉到肩线附近。') }
   } else if (shortRange) {
     cue = {
       issueId: 'short_range',

@@ -113,8 +113,9 @@ export function Session({ exercise, history, gear, useCamera, videoFile, onSaved
     const calibrated = calibrationRef.current
     if (!calibrating && !calibrated) return
     const setCalibration = calibrating ? undefined : calibrated ?? undefined
+    const assessForm = !trial && focus === 'full'
     const perception = squat ? createSquat(setCalibration) : createPulldown(setCalibration, {
-      assessForm: !trial && focus === 'full', confirmedTop: !calibrating ? topFrameRef.current ?? undefined : undefined,
+      assessForm, assessGrip: assessForm, confirmedTop: !calibrating ? topFrameRef.current ?? undefined : undefined,
     })
     const motionRecorder = createMotionRecorder(limb)
     recorder.current = motionRecorder

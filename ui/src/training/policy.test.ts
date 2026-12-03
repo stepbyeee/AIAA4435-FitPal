@@ -119,3 +119,16 @@ it('explains that counted-only movements do not establish measured range', () =>
   }
   expect(trainingEvidence('improve',summary,motion)).toEqual([0,1,2])
 })
+
+it.each([['shoulder_shrug', '肩膀'], ['grip_above_shoulder', '肩线']] as const)(
+  'links verified %s advice to the same rep in both coach views', (id, cueTerm) => {
+    const {summary, motion} = fixture(2000, 3)
+    summary.issues = [{id, repIndexes:[1]}]
+    const result = settleTraining(summary, null)
+    expect(answerTrainingQuestion('improve', summary, motion, DEFAULT_PLAN, result)).toContain(cueTerm)
+    expect(answerTrainingQuestion('next', summary, motion, DEFAULT_PLAN, result)).toBe(result.cue?.text)
+    expect(answerTrainingQuestion('check', summary, motion, DEFAULT_PLAN, result)).toContain('固定正面机位')
+    expect(trainingEvidence('improve', summary, motion)).toEqual([1])
+    expect(trainingEvidence('check', summary, motion)).toEqual([1])
+  },
+)

@@ -18,6 +18,8 @@ type Props = {
 
 const LEFT_OVER: Record<string, (n: number) => string> = {
   trunk_swing: (n) => `上次最后一组有 ${n} 下起拉时上身明显后摆。`,
+  shoulder_shrug: (n) => `上次最后一组有 ${n} 下下拉时耸肩。`,
+  grip_above_shoulder: (n) => `上次最后一组有 ${n} 下握杆处没到肩线。`,
   short_range: (n) => `上次最后一组有 ${n} 下没到校准的目标范围。`,
   out_of_view: (n) => n > 0 ? `上次最后一组有 ${n} 下镜头没看清。` : '上次最后一组镜头没看清。',
 }

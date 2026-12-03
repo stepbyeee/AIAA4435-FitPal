@@ -21,9 +21,11 @@ export function LocalCue({ summary, result, fallback, enabled = true }: {
     return () => { current = false }
   }, [summary, result, run])
 
-  const pending = run && summary && resolved?.summary !== summary
   const modelText = run && resolved?.summary === summary ? resolved?.text : null
-  return <p className="say" aria-live="polite" aria-busy={!!pending} data-cue-source={pending ? 'pending' : modelText ? 'local-model' : 'rules'}>
-    {pending ? '正在整理这组的提示…' : modelText || fallback}
+  // The verified cue is useful immediately. A model result may refine it in
+  // place, but a timeout never blanks the panel or adds a second suggestion.
+  return <p className="say" aria-live="polite" data-cue-source={modelText ? 'local-model' : 'rules'}>
+    {modelText || fallback}
+    {modelText && <small className="coach-source">本地 AI 教练</small>}
   </p>
 }

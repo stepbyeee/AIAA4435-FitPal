@@ -42,6 +42,8 @@ export function TrainingHistory({ history, preview }: { history: SessionRecord[]
         {entry.lastSet && <p className="history-last">最后一组 · {entry.lastSet.issue?.id === 'short_range'
           ? `${entry.lastSet.issue.count} 下幅度偏短`
           : entry.lastSet.issue?.id === 'trunk_swing' ? `${entry.lastSet.issue.count} 下起拉时上身后摆`
+            : entry.lastSet.issue?.id === 'shoulder_shrug' ? `${entry.lastSet.issue.count} 下下拉时耸肩`
+              : entry.lastSet.issue?.id === 'grip_above_shoulder' ? `${entry.lastSet.issue.count} 下握杆处没到肩线`
             : entry.lastSet.issue?.id === 'out_of_view' ? '镜头有遮挡' : '没有待改进提示'}</p>}
       </li>)}</ol>}
     {manual.length > 0 && <section className="manual-history"><h2>手动记录</h2><ol className="history-list">

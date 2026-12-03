@@ -1,0 +1,38 @@
+{
+  "backend": "FitPal browser / MediaPipe Pose Landmarker Full",
+  "passed": false,
+  "stage": "browser-launch",
+  "reason": "browserType.launch: Target page, context or browser has been closed",
+  "inventory": {
+    "grip": {
+      "positive": {
+        "clips": 0,
+        "independentSources": 0
+      },
+      "negative": {
+        "clips": 0,
+        "independentSources": 0
+      },
+      "unassessable": {
+        "clips": 2,
+        "independentSources": 2
+      }
+    },
+    "shrug": {
+      "positive": {
+        "clips": 0,
+        "independentSources": 0
+      },
+      "negative": {
+        "clips": 0,
+        "independentSources": 0
+      },
+      "unassessable": {
+        "clips": 2,
+        "independentSources": 2
+      }
+    }
+  },
+  "minimum": 10,
+  "tested": []
+}

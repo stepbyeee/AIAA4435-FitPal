@@ -47,3 +47,11 @@
 .rep-review[data-timed='true'] .review-choices button { flex-basis: 48px; }
 .review-key { font-size: 12px; color: var(--muted); margin: 7px 0 0; }
 .review-seconds { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.grip-details { margin-top: 8px; }
+.grip-details > summary { cursor: pointer; color: var(--muted); font-size: .85rem; }
+.grip-details[open] > summary { margin-bottom: 8px; }
+.form-evidence { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:8px; }
+.form-evidence figure { min-width:0; margin:0; padding:10px; border:1px solid #46908d45; border-radius:12px; }
+.form-evidence figcaption { font-weight:650; }
+.form-evidence svg { display:block; width:100%; height:74px; }
+.form-evidence p,.form-evidence span,.coach-source { display:block; color:var(--muted); font-size:.8rem; line-height:1.45; }

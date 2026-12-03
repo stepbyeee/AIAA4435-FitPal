@@ -62,7 +62,40 @@ function Traces({ trace, calibration, duration, mirrored, squat }: {
 }
 
 const statusText = (rep: RepResult) => rep.status === 'cannot_verify'
-  ? '未看清' : rep.qMax === null ? '已计数 · 幅度未评估' : rep.qMax < IN_RANGE ? '未达标' : '已达标'
+  ? '未看清' : rep.qMax === null ? '已计数 · 幅度未评估'
+    : rep.gripForm ? (rep.qMax < IN_RANGE ? '肘角幅度未达标' : '肘角幅度达标')
+      : rep.qMax < IN_RANGE ? '未达标' : '已达标'
+
+const addedLabels = (rep: RepResult) => [
+  rep.gripForm?.depth?.status === 'short' ? '没到肩线' : '',
+  rep.gripForm?.shrug?.status === 'raised' ? '耸肩' : '',
+].filter(Boolean)
+
+function GripEvidence({ rep, mirrored }: { rep: RepResult; mirrored: boolean }) {
+  const depth = rep.gripForm?.depth
+  const shrug = rep.gripForm?.shrug
+  const limit = (v: number) => Math.max(12, Math.min(84, v))
+  const ms = (time: number) => `${(time / 1000).toFixed(2)} 秒`
+  return <div className="form-evidence" aria-label="肩线和耸肩依据">
+    <figure>
+      <figcaption>握杆高度 · {depth ? depth.status === 'short' ? '没到肩线' : '达到肩线' : '未评估'}</figcaption>
+      {depth ? <>
+        <svg viewBox="0 0 180 96" role="img" aria-label="两个手腕估计位置和校准肩线">
+          <line x1="10" x2="170" y1="48" y2="48" className="review-target" />
+          {[...depth.wrists].sort((a,b)=>(mirrored ? b.x-a.x : a.x-b.x)).map((w,i)=><circle key={i} cx={i===0?52:128}
+            cy={limit(48+(w.y-depth.targetY)*230)} r="4" className="review-bottom" />)}
+        </svg>
+        <span>圆点 · 握杆处（手腕估计）　虚线 · 目标肩线 · {ms(depth.atMs)}</span>
+      </> : <p>需要正面固定机位、有效校准和清晰的双腕、肩、髋。</p>}
+    </figure>
+    <figure>
+      <figcaption>下拉时肩膀 · {shrug ? shrug.status === 'raised' ? `${shrug.side === 'left' ? '左' : '右'}肩上抬` : '未检测到耸肩' : '未评估'}</figcaption>
+      {shrug?.status === 'raised'
+        ? <p>在这一动作的 {ms(shrug.atMs)}，肩膀相对同阶段抬高约 {Math.round(shrug.rise*100)}% 肩宽，同时更靠近耳朵。数值为画面投影估计。</p>
+        : !shrug ? <p>需要正面固定机位、有效校准，并持续看清耳、肩、髋。</p> : <p>在可评估的下拉阶段，没有检测到持续肩膀上抬。</p>}
+    </figure>
+  </div>
+}
 
 export function RepReview({ summary, review, mirrored = false, videoFile, metrics, selectedRep, onSelectRep }: {
   summary: SetSummary; review: RepReviewData; mirrored?: boolean; videoFile?: string | null; metrics?: RepMetrics[]; selectedRep?: number | null; onSelectRep?: (index: number) => void
@@ -74,6 +107,8 @@ export function RepReview({ summary, review, mirrored = false, videoFile, metric
   if (!summary.reps.length) return null
   const preferred = summary.issues.find(issue => issue.id === 'out_of_view')
     ?? summary.issues.find(issue => issue.id === 'trunk_swing')
+    ?? summary.issues.filter(issue => ['shoulder_shrug','grip_above_shoulder'].includes(issue.id))
+      .sort((a,b)=>b.repIndexes.length-a.repIndexes.length || Number(b.id === 'shoulder_shrug')-Number(a.id === 'shoulder_shrug'))[0]
     ?? summary.issues.find(issue => issue.id === 'short_range')
   const selection = selectedRep !== undefined ? selectedRep : chosen
   const selected = selection !== null && summary.reps[selection] ? selection : preferred?.repIndexes[0] ?? 0
@@ -95,7 +130,7 @@ export function RepReview({ summary, review, mirrored = false, videoFile, metric
         const duration = timed ? measuredTime(metrics[index]) : null
         return <button type="button" key={index}
         aria-pressed={index === selected} aria-controls={detailId}
-        aria-label={`第 ${index + 1} 下，${statusText(result)}${timed ? duration === null ? '，整次计时不足' : `，整次 ${(duration / 1000).toFixed(2)} 秒` : ''}${result.trunkForm?.status === 'swing' ? '，起拉后摆' : ''}`}
+        aria-label={`第 ${index + 1} 下，${statusText(result)}${timed ? duration === null ? '，整次计时不足' : `，整次 ${(duration / 1000).toFixed(2)} 秒` : ''}${result.trunkForm?.status === 'swing' ? '，起拉后摆' : ''}${addedLabels(result).map(label => '，' + label).join('')}`}
         data-status={result.status === 'cannot_verify' ? 'gap' : result.qMax === null ? 'count-only' : result.qMax < IN_RANGE ? 'short' : 'met'}
         onClick={() => onSelectRep ? onSelectRep(index) : choose(index)}>
         <span className="review-meter" aria-hidden="true">
@@ -104,6 +139,7 @@ export function RepReview({ summary, review, mirrored = false, videoFile, metric
         <small>{index + 1}</small>
         {timed && <small className="review-seconds">{duration === null ? '—' : `${(duration / 1000).toFixed(2)}s`}</small>}
         {result.trunkForm?.status === 'swing' && <span className="form-mark" aria-hidden="true">后摆</span>}
+        {addedLabels(result).map(label=><span key={label} className="form-mark" aria-hidden="true">{label === '没到肩线' ? '浅拉' : label}</span>)}
       </button>})}
     </div>
     <div id={detailId} className="review-detail">
@@ -125,6 +161,10 @@ export function RepReview({ summary, review, mirrored = false, videoFile, metric
       {summary.calibration.basis === 'upper-arm' || (verified && rep.qMax === null) ? null : trace
         ? <Traces trace={trace} calibration={summary.calibration} duration={rep.durationMs} mirrored={mirrored} squat={squat} />
         : <p>本组保留最近 32 下的详细轨迹。</p>}
+      {summary.assessesGripForm && rep.gripForm && <details className="grip-details">
+        <summary>查看肩线与耸肩依据</summary>
+        <GripEvidence rep={rep} mirrored={mirrored} />
+      </details>}
       {metrics?.[selected] && <p>左右配合：{metrics[selected].bilateralLagMs === null ? metrics[selected].bilateralReason : `右侧相对左侧还原中点 ${metrics[selected].bilateralLagMs} 毫秒 · 实验观察，不评分`}</p>}
       {videoFile && trace && <SourceReview key={selected} source={videoFile} trace={trace} durationMs={rep.durationMs} />}
       {!videoFile && metrics && <p className="motion-note">摄像头画面未录制；本次只保留动作曲线，离开后不保留逐帧数据。</p>}
