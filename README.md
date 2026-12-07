@@ -2,7 +2,7 @@
 
 **A webcam AI workout companion that knows when to speak.**
 
-FitPal tracks a workout on a laptop webcam. Its default coaching mode shows the movement live and offers at most one focused cue after a set. The classroom study compares this design with per-rep feedback.
+FitPal tracks a workout on a laptop webcam. Its default coaching mode shows the movement live and offers at most one focused cue after a set. The planned classroom comparison tests this design alongside per-rep feedback.
 
 > Course project · AIAA4435 Interactive AI Systems · built from the midterm proposal below.
 
@@ -132,13 +132,15 @@ The [recognition continuity report](docs/recognition-continuity.md) preserves hi
 | Result latency | ≤ 200 ms |
 | LLM faithfulness | Stays consistent, grounded, and in scope |
 
-**User study**
+**User study.** Eight participants completed a one-set lat pulldown pilot and answered a nine-question survey. See the [questionnaire, aggregate results and analysis](docs/user-study-results.md).
+
+**Planned classroom comparison**
 
 1. **Participants** — 8–12 people
 2. **Conditions** — text vs. joint-target cards; per-rep vs. post-set feedback
 3. **Measures** — interruption, workload
 
-The targets above are the team's proposal goals. Current performance varies by camera placement. The technical evaluation and classroom rehearsal are complete enough to reproduce; the human participant study remains open. [Validation report and limitations](docs/validation.md)
+The targets above are the team's proposal goals. Current performance varies by camera placement. The four-condition classroom comparison remains open. [Validation report and limitations](docs/validation.md)
 
 ## Roadmap
 
